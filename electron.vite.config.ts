@@ -7,12 +7,20 @@ export default defineConfig({
   main: {
     resolve: {
       alias: {
-        '@/lib': resolve('src/main/lib'),
+        '@': resolve('src/main'),
+        '@lib': resolve('src/main/lib'),
+        '@backend': resolve('src/main/backend'),
         '@shared': resolve('src/shared')
       }
     }
   },
-  preload: {},
+  preload: {
+    resolve: {
+      alias: {
+        '@backend': resolve('src/main/backend')
+      }
+    }
+  },
   renderer: {
     assetsInclude: 'src/renderer/assets/**',
     resolve: {

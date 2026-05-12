@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import { selectFolder } from './services/folder.service'
 
 function App(): React.JSX.Element {
-  const [folderPath, setFolderPath] = useState<string | null>(null)
+  const [folderPath, setFolderPath] = useState<string | undefined>(undefined)
 
   const handleSelectFolder = async (): Promise<void> => {
-    const path = await window.api.selectFolder()
-    if (path) setFolderPath(path)
+    const path = await selectFolder()
+    setFolderPath(path.folderName)
   }
   return (
     <div>

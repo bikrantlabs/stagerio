@@ -3,7 +3,7 @@ import { contextBridge, ipcRenderer } from 'electron'
 
 // Custom APIs for renderer
 const api = {
-  selectFolder: () => ipcRenderer.invoke('select-folder')
+  selectFolder: () => ipcRenderer.invoke('folder:select')
 }
 
 // Use `contextBridge` APIs to expose Electron APIs to
