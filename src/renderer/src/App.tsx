@@ -5,8 +5,12 @@ function App(): React.JSX.Element {
   const [folderPath, setFolderPath] = useState<string | undefined>(undefined)
 
   const handleSelectFolder = async (): Promise<void> => {
-    const path = await selectFolder()
-    setFolderPath(path.folderName)
+    const response = await selectFolder()
+    if (!response.ok) {
+      setFolderPath(response.error.message)
+      return
+    }
+    setFolderPath(response.data.folderName)
   }
   return (
     <div>

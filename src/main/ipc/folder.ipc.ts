@@ -1,19 +1,38 @@
 import { handleSelectedFolder } from '@backend/services/folder.service'
+import { toApiError } from '@backend/utils/handle-error'
 import { dialog, ipcMain } from 'electron'
 
 export function registerFolderIpc() {
   ipcMain.handle('folder:select', async () => {
-    const result = await dialog.showOpenDialog({
-      properties: ['openDirectory'],
-      title: 'Select Folder'
-    })
+    try {
+      const result = await dialog.showOpenDialog({
+        properties: ['openDirectory'],
+        title: 'Select Folder'
+      })
 
-    if (result.canceled) {
-      return null
+      if (result.canceled) {
+        return {
+          ok: false,
+          error: {
+            message: 'Folder selection was canceled',
+            code: 'FOLDER_SELECTION_CANCELED',
+            status: 400
+          }
+        }
+      }
+
+      const selectedPath = result.filePaths[0]
+
+      const data = await handleSelectedFolder(selectedPath)
+      return {
+        ok: true,
+        data
+      }
+    } catch (e) {
+      return {
+        ok: false,
+        error: toApiError(e)
+      }
     }
-
-    const selectedPath = result.filePaths[0]
-
-    return handleSelectedFolder(selectedPath)
   })
 }
