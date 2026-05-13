@@ -7,10 +7,8 @@ export default async function (files: ImageEntry[]) {
   const results = await Promise.all(files.map(extractMetadata))
   const chunksToPersist = chunkify(results, 999)
 
-  console.log('Persisting Data')
-  chunksToPersist.map(async (res) => await insertFiles(res))
-
-  console.log('All data persisted')
+  const data = await Promise.all(chunksToPersist.map(async (res) => await insertFiles(res)))
+  return data.flat()
 }
 
 async function extractMetadata(file: ImageEntry): Promise<ImageWithMetadata> {

@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm'
-import { int, sqliteTable, text } from 'drizzle-orm/sqlite-core'
+import { blob, int, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
 export const watchedFolders = sqliteTable('watchedFolders', {
   id: int().primaryKey({ autoIncrement: true }),
@@ -9,7 +9,9 @@ export const watchedFolders = sqliteTable('watchedFolders', {
 
 export const images = sqliteTable('images', {
   id: int().primaryKey({ autoIncrement: true }),
-  folderId: int().references(() => watchedFolders.id), // relation to watchedFolders
+  folderId: int()
+    .references(() => watchedFolders.id)
+    .notNull(), // relation to watchedFolders
 
   name: text().notNull(),
   path: text().notNull().unique(),
@@ -25,7 +27,10 @@ export const images = sqliteTable('images', {
 
 export const thumbnails = sqliteTable('thumbnails', {
   id: int().primaryKey({ autoIncrement: true }),
-  fileId: int().references(() => images.id),
-  height: int(),
-  width: int()
+  fileId: int()
+    .references(() => images.id)
+    .notNull(),
+  height: int().notNull(),
+  width: int().notNull(),
+  data: blob('data', { mode: 'buffer' }).notNull()
 })

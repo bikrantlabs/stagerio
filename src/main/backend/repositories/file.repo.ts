@@ -9,5 +9,6 @@ export async function insertFiles(_files: ImageWithMetadata[]) {
   }))
   const db = getDb()
 
-  await db.insert(images).values(mapped).onConflictDoNothing()
+  const data = await db.insert(images).values(mapped).onConflictDoNothing().returning()
+  return data
 }

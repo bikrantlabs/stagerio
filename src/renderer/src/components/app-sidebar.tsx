@@ -1,4 +1,4 @@
-import { FolderIcon, FolderPlusIcon, FolderSimplePlusIcon } from '@phosphor-icons/react'
+import { FolderPlusIcon, FolderSimplePlusIcon } from '@phosphor-icons/react'
 
 import {
   Sidebar,
@@ -15,6 +15,7 @@ import { defaultAllFolder, useFolderStore } from '@renderer/store/folder.store'
 import { cn } from '@renderer/utils'
 import { useHandleSelectFolder } from '@renderer/hooks/use-handle-select-folder'
 import { Button } from './ui/button'
+import { FolderSimpleIcon } from '@phosphor-icons/react/dist/ssr'
 
 export function AppSidebar(): React.JSX.Element {
   const activeFolder = useFolderStore((state) => state.activeFolder)
@@ -30,7 +31,7 @@ export function AppSidebar(): React.JSX.Element {
             <SidebarMenuButton
               className={cn(activeFolder.folderPath === defaultAllFolder.folderPath && 'bg-accent')}
             >
-              <FolderIcon className="size-4" />
+              <FolderSimpleIcon className="size-4" />
 
               <div className="flex justify-between w-full">
                 <span className="truncate">{'All'}</span>
@@ -55,7 +56,7 @@ export function AppSidebar(): React.JSX.Element {
                   <SidebarMenuButton
                     className={cn(activeFolder.folderPath === folder.folderPath && 'bg-accent')}
                   >
-                    <FolderIcon className="size-4" />
+                    <FolderSimpleIcon className="size-4" />
 
                     <div className="flex justify-between w-full">
                       <span className="truncate">{folder.folderName}</span>

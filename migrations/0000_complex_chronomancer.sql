@@ -1,6 +1,6 @@
 CREATE TABLE `images` (
 	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
-	`folderId` integer,
+	`folderId` integer NOT NULL,
 	`name` text NOT NULL,
 	`path` text NOT NULL,
 	`height` integer,
@@ -14,9 +14,10 @@ CREATE TABLE `images` (
 CREATE UNIQUE INDEX `images_path_unique` ON `images` (`path`);--> statement-breakpoint
 CREATE TABLE `thumbnails` (
 	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
-	`fileId` integer,
-	`height` integer,
-	`width` integer,
+	`fileId` integer NOT NULL,
+	`height` integer NOT NULL,
+	`width` integer NOT NULL,
+	`data` blob NOT NULL,
 	FOREIGN KEY (`fileId`) REFERENCES `images`(`id`) ON UPDATE no action ON DELETE no action
 );
 --> statement-breakpoint
