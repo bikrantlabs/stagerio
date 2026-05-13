@@ -29,6 +29,7 @@ export function registerFolderIpc() {
         data
       }
     } catch (e) {
+      console.log(e)
       return {
         ok: false,
         error: toApiError(e)

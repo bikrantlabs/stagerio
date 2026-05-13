@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { resetDb } from './services/db.service'
 import { selectFolder } from './services/folder.service'
 
 function App(): React.JSX.Element {
@@ -12,9 +13,15 @@ function App(): React.JSX.Element {
     }
     setFolderPath(response.data.folderName)
   }
+
+  const handleResetDb = async () => {
+    await resetDb()
+  }
+
   return (
     <div>
       <button onClick={handleSelectFolder}>Select Folder</button>
+      <button onClick={handleResetDb}>Reset DB</button>
       {folderPath && <p>Selected: {folderPath}</p>}
     </div>
   )

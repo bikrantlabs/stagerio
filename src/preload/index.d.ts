@@ -1,12 +1,8 @@
 import { ElectronAPI } from '@electron-toolkit/preload'
-import { FolderData } from '@shared/types/dto/folder.types'
-import { Result } from '@shared/types/result.types'
-
+import { Api } from './index'
 declare global {
   interface Window {
     electron: ElectronAPI
-    api: {
-      selectFolder: () => Promise<Result<FolderData>>
-    }
+    api: Api
   }
 }

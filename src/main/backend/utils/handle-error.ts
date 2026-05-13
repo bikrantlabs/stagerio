@@ -1,5 +1,5 @@
 import { AppError } from '@shared/errors/app-error'
-import { ApiError } from '@shared/types/dto/result.types'
+import { ApiError } from '@shared/types/result.types'
 
 export function toApiError(error: unknown): ApiError {
   if (error instanceof AppError) {

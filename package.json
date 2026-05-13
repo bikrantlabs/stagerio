@@ -29,7 +29,9 @@
     "better-sqlite3": "^12.10.0",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.2",
+    "drizzle-seed": "^0.3.1",
     "electron-updater": "^6.3.9",
+    "piscina": "^5.1.4",
     "tailwind-merge": "^3.6.0",
     "tailwindcss": "^4.3.0"
   },

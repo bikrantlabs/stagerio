@@ -2,20 +2,9 @@ import { createClient } from '@libsql/client'
 import { drizzle } from 'drizzle-orm/libsql'
 import { migrate } from 'drizzle-orm/libsql/migrator'
 
-import { app } from 'electron'
+import { DB_PATH, MIGRATIONS_PATH, STAGERIO_DIR } from '@lib/constants'
 import fs from 'fs'
-import os from 'os'
-import path from 'path'
 import * as schema from './schema'
-
-// ~/.stagerio/
-const STAGERIO_DIR = path.join(os.homedir(), '.stagerio')
-const DB_PATH = path.join(STAGERIO_DIR, 'stagerio.db')
-
-// migrations folder
-const MIGRATIONS_PATH = app.isPackaged
-  ? path.join(process.resourcesPath, 'migrations')
-  : path.join(__dirname, '../../migrations')
 
 function ensureDirectories(): void {
   if (!fs.existsSync(STAGERIO_DIR)) {

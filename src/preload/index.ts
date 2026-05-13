@@ -1,9 +1,17 @@
 import { electronAPI } from '@electron-toolkit/preload'
+import { FolderData } from '@shared/types/dto/folder.types'
+import { Result } from '@shared/types/result.types'
 import { contextBridge, ipcRenderer } from 'electron'
+import {} from './index'
 
+export interface Api {
+  selectFolder: () => Promise<Result<FolderData>>
+  resetDb: () => Promise<void>
+}
 // Custom APIs for renderer
-export const api = {
-  selectFolder: () => ipcRenderer.invoke('folder:select')
+export const api: Api = {
+  selectFolder: () => ipcRenderer.invoke('folder:select'),
+  resetDb: () => ipcRenderer.invoke('db:reset')
 }
 
 // Use `contextBridge` APIs to expose Electron APIs to
