@@ -18,6 +18,9 @@
       "@shared/*": [
         "src/shared/*"
       ],
+      "@components/*":[
+        "src/renderer/src/components/*"
+      ],
       "@/*": [
         "src/renderer/src/*"
       ],

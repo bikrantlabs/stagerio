@@ -1,9 +1,10 @@
 import { persistEmitter } from '@backend/events/persist.event'
-import { findByPath, saveFolder } from '@backend/repositories/folder.repo'
+import { findByPath, getAllFolders, saveFolder } from '@backend/repositories/folder.repo'
 import { scanDirectory } from '@backend/utils/scan-directory'
 import { FolderAlreadyExistsError } from '@shared/errors/app-error'
-import { HandleSelectedFolderDto } from '@shared/types/dto/folder.types'
+import { FolderData, HandleSelectedFolderDto } from '@shared/types/dto/folder.types'
 import path from 'path'
+
 export async function handleSelectedFolder(folderPath: string): Promise<HandleSelectedFolderDto> {
   let folderName = path.basename(folderPath)
 
@@ -16,10 +17,10 @@ export async function handleSelectedFolder(folderPath: string): Promise<HandleSe
   if (existing) {
     throw new FolderAlreadyExistsError()
   }
+  const directoryData = await scanDirectory(folderPath)
+
   // First create folder
   const folderData = await saveFolder(folderPath, folderName)
-
-  const directoryData = await scanDirectory(folderPath)
 
   directoryData.results.sort((a, b) => b.birthDate.getTime() - a.birthDate.getTime())
 
@@ -35,8 +36,16 @@ export async function handleSelectedFolder(folderPath: string): Promise<HandleSe
 
   console.log('Returnign Data')
   return {
-    folderData,
+    folderData: {
+      ...folderData,
+      totalImages: mapped.length
+    },
     files: mapped,
     errors: directoryData.errors
   }
+}
+
+export async function getWatchingFolders(): Promise<FolderData[]> {
+  const allFolders = await getAllFolders()
+  return allFolders
 }

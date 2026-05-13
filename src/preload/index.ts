@@ -5,6 +5,7 @@ import {} from './index'
 // Custom APIs for renderer
 export const api = {
   selectFolder: () => ipcRenderer.invoke('folder:select'),
+  getWatchingFolders: () => ipcRenderer.invoke('folder:get_watching_folders'),
   resetDb: () => ipcRenderer.invoke('db:reset')
 }
 

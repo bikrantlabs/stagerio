@@ -1,1 +1,192 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import './font.css';
+@custom-variant dark (&: is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ─────────────────────────────────────────────
+   LIGHT — Creamy & Elegant
+   Background: warm ivory, not clinical white
+   Primary: deep espresso/charcoal
+   Accent: cognac amber
+   Borders: soft warm sand
+───────────────────────────────────────────── */
+:root {
+  --radius: 0.5rem;
+
+  /* Base surfaces — warm ivory progression */
+  --background: oklch(0.985 0.008 75); /* warm ivory, off-white */
+  --foreground: oklch(0.16 0.012 55); /* deep warm espresso */
+
+  /* Cards sit slightly above background */
+  --card: oklch(0.995 0.006 70); /* near-white with warmth */
+  --card-foreground: oklch(0.16 0.012 55);
+
+  /* Popovers: crisp but still warm */
+  --popover: oklch(1 0.004 80);
+  --popover-foreground: oklch(0.16 0.012 55);
+
+  /* Primary: deep warm charcoal (not pure black, not blue) */
+  --primary: oklch(0.18 0.014 50);
+  --primary-foreground: oklch(0.97 0.006 75);
+
+  /* Secondary: warm parchment */
+  --secondary: oklch(0.94 0.014 75);
+  --secondary-foreground: oklch(0.22 0.014 50);
+
+  /* Muted: delicate warm greige */
+  --muted: oklch(0.945 0.01 72);
+  --muted-foreground: oklch(0.52 0.018 60);
+
+  /* Accent: cognac / warm amber — the signature tone */
+  --accent: oklch(0.92 0.022 72);
+  --accent-foreground: oklch(0.2 0.016 52);
+
+  /* Destructive: terracotta-red, stays warm */
+  --destructive: oklch(0.58 0.21 30);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  /* Borders & inputs: warm sand */
+  --border: oklch(0.88 0.014 72);
+  --input: oklch(0.91 0.012 72);
+  --ring: oklch(0.62 0.08 60);
+
+  /* Charts: earthy, warm, refined */
+  --chart-1: oklch(0.62 0.16 42); /* cognac */
+  --chart-2: oklch(0.58 0.11 175); /* sage */
+  --chart-3: oklch(0.52 0.09 230); /* slate blue */
+  --chart-4: oklch(0.74 0.14 80); /* warm gold */
+  --chart-5: oklch(0.65 0.13 18); /* sienna */
+
+  /* Sidebar: one step warmer/darker than background */
+  --sidebar: oklch(0.965 0.012 72);
+  --sidebar-foreground: oklch(0.16 0.012 55);
+  --sidebar-primary: oklch(0.18 0.014 50);
+  --sidebar-primary-foreground: oklch(0.97 0.006 75);
+  --sidebar-accent: oklch(0.94 0.016 70);
+  --sidebar-accent-foreground: oklch(0.22 0.014 52);
+  --sidebar-border: oklch(0.875 0.014 72);
+  --sidebar-ring: oklch(0.62 0.08 60);
+}
+
+/* ─────────────────────────────────────────────
+   DARK — Warm Modern
+   Background: deep warm graphite, not cold navy
+   Surface: layered warm charcoals
+   Primary: warm off-white
+   Accent: muted amber/gold
+   Borders: subtle warm outlines
+───────────────────────────────────────────── */
+.dark {
+  /* Base: deep warm graphite — think high-end studio monitors, not IDE blue */
+  --background: oklch(0.138 0.01 48); /* warm graphite near-black */
+  --foreground: oklch(0.94 0.008 72); /* warm off-white, creamy */
+
+  /* Cards: lifted surface with warmth */
+  --card: oklch(0.185 0.01 50);
+  --card-foreground: oklch(0.94 0.008 72);
+
+  /* Popovers: slightly lighter than card */
+  --popover: oklch(0.2 0.01 50);
+  --popover-foreground: oklch(0.94 0.008 72);
+
+  /* Primary: soft warm white */
+  --primary: oklch(0.92 0.01 75);
+  --primary-foreground: oklch(0.15 0.012 50);
+
+  /* Secondary: mid-tone warm charcoal */
+  --secondary: oklch(0.24 0.01 50);
+  --secondary-foreground: oklch(0.91 0.008 72);
+
+  /* Muted: subtle warm surface */
+  --muted: oklch(0.22 0.008 52);
+  --muted-foreground: oklch(0.62 0.014 66);
+
+  /* Accent: warm amber glow (desaturated, sophisticated) */
+  --accent: oklch(0.28 0.022 60);
+  --accent-foreground: oklch(0.92 0.012 74);
+
+  /* Destructive: terracotta-warm red */
+  --destructive: oklch(0.65 0.2 28);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  /* Borders: barely-there warm hairlines */
+  --border: oklch(1 0.006 70 / 9%);
+  --input: oklch(1 0.006 70 / 12%);
+  --ring: oklch(0.6 0.1 62);
+
+  /* Charts: vivid but warm-toned */
+  --chart-1: oklch(0.72 0.16 50); /* amber */
+  --chart-2: oklch(0.66 0.14 162); /* eucalyptus */
+  --chart-3: oklch(0.74 0.15 80); /* golden */
+  --chart-4: oklch(0.6 0.18 295); /* plum */
+  --chart-5: oklch(0.68 0.17 22); /* terra */
+
+  /* Sidebar: one tier darker than card */
+  --sidebar: oklch(0.155 0.01 48);
+  --sidebar-foreground: oklch(0.94 0.008 72);
+  --sidebar-primary: oklch(0.72 0.14 52);
+  --sidebar-primary-foreground: oklch(0.14 0.01 48);
+  --sidebar-accent: oklch(0.22 0.01 52);
+  --sidebar-accent-foreground: oklch(0.91 0.008 72);
+  --sidebar-border: oklch(1 0.006 70 / 8%);
+  --sidebar-ring: oklch(0.6 0.1 62);
+}
+
+body {
+  font-family: Inter, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+}
