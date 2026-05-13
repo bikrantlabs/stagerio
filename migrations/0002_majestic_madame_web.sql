@@ -1,1 +1,0 @@
-CREATE UNIQUE INDEX `watchedFolders_folderPath_unique` ON `watchedFolders` (`folderPath`);

@@ -1,3 +1,4 @@
+import { registerEventHandlers } from '@backend/events'
 import { electronApp, is, optimizer } from '@electron-toolkit/utils'
 import { app, BrowserWindow, ipcMain, shell } from 'electron'
 import { join } from 'path'
@@ -55,6 +56,7 @@ app.whenReady().then(async () => {
   // IPC test
   ipcMain.on('ping', () => console.log('pong'))
   registerIpcHandlers()
+  registerEventHandlers()
 
   // ipcMain.handle('select-folder', async () => {
   //   console.log('IPC WROKING')

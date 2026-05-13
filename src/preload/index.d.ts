@@ -1,8 +1,12 @@
 import { ElectronAPI } from '@electron-toolkit/preload'
-import { Api } from './index'
+import { HandleSelectedFolderDto } from '@shared/types/dto/folder.types'
+import { Result } from '@shared/types/result.types'
 declare global {
   interface Window {
     electron: ElectronAPI
-    api: Api
+    api: {
+      selectFolder: () => Promise<Result<HandleSelectedFolderDto>>
+      resetDb: () => Promise<void>
+    }
   }
 }

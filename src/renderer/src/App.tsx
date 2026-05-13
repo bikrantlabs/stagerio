@@ -11,7 +11,7 @@ function App(): React.JSX.Element {
       setFolderPath(response.error.message)
       return
     }
-    setFolderPath(response.data.folderName)
+    setFolderPath(response.data.folderData.folderPath)
   }
 
   const handleResetDb = async () => {
