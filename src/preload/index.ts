@@ -1,11 +1,29 @@
 import { electronAPI } from '@electron-toolkit/preload'
 import { contextBridge, ipcRenderer } from 'electron'
+import { GalleryMetadataImportedPayload } from '@shared/types/dto/gallery.types'
 import {} from './index'
 
 // Custom APIs for renderer
 export const api = {
   selectFolder: () => ipcRenderer.invoke('folder:select'),
-  getWatchingFolders: () => ipcRenderer.invoke('folder:get_watching_folders'),
+
+  getAllFolders: () => ipcRenderer.invoke('folder:get_all_folders'),
+  getAllFoldersWithImages: () => ipcRenderer.invoke('folder:get_all_folders_with_images'),
+  getImagesForFolder: (folderId: number) =>
+    ipcRenderer.invoke('folder:get_images_for_folder', folderId),
+  getImageMetadata: (folderId: number) =>
+    ipcRenderer.invoke('gallery:get_image_metadata', folderId),
+  getImage: (imageId: number) => ipcRenderer.invoke('gallery:get_image', imageId),
+  ensureThumbnails: (imageIds: number[]) =>
+    ipcRenderer.invoke('gallery:ensure_thumbnails', imageIds),
+  onGalleryMetadataImported: (callback: (payload: GalleryMetadataImportedPayload) => void) => {
+    const listener = (_: Electron.IpcRendererEvent, payload: GalleryMetadataImportedPayload) => {
+      callback(payload)
+    }
+
+    ipcRenderer.on('gallery:metadata_imported', listener)
+    return () => ipcRenderer.removeListener('gallery:metadata_imported', listener)
+  },
   resetDb: () => ipcRenderer.invoke('db:reset')
 }
 

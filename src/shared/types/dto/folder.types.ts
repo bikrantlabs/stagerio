@@ -10,6 +10,7 @@ export interface FolderData {
 export interface HandleSelectedFolderDto {
   folderData: FolderData
   files: ImageEntry[]
+  replacedFolderIds: number[]
   errors: {
     message: string
     code: string

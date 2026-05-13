@@ -1,4 +1,4 @@
-import { getWatchingFolders, handleSelectedFolder } from '@backend/services/folder.service'
+import { folderService } from '@backend/services/folder.service'
 import { toApiError } from '@backend/utils/handle-error'
 import { dialog, ipcMain } from 'electron'
 
@@ -23,7 +23,7 @@ export function registerFolderIpc() {
 
       const selectedPath = result.filePaths[0]
 
-      const data = await handleSelectedFolder(selectedPath)
+      const data = await folderService.handleSelectedFolder(selectedPath)
       return {
         ok: true,
         data
@@ -37,10 +37,41 @@ export function registerFolderIpc() {
     }
   })
 
-  ipcMain.handle('folder:get_watching_folders', async () => {
-    // Implement the logic to get watching folders
+  ipcMain.handle('folder:get_all_folders', async () => {
     try {
-      const data = await getWatchingFolders()
+      console.log('Getting all watched folders')
+      const data = await folderService.getAllFolders()
+      return {
+        ok: true,
+        data
+      }
+    } catch (e) {
+      console.log(e)
+      return {
+        ok: false,
+        error: toApiError(e)
+      }
+    }
+  })
+  ipcMain.handle('folder:get_all_folders_with_images', async () => {
+    try {
+      console.log('Getting all watched folders with images')
+      const data = await folderService.getAllFoldersWithImages()
+      return {
+        ok: true,
+        data
+      }
+    } catch (e) {
+      console.log(e)
+      return {
+        ok: false,
+        error: toApiError(e)
+      }
+    }
+  })
+  ipcMain.handle('folder:get_images_for_folder', async (_, folderId: number) => {
+    try {
+      const data = await folderService.getImagesForFolder(folderId)
       return {
         ok: true,
         data

@@ -1,4 +1,4 @@
-import { Image } from '@shared/types/entities/image'
+import { Image } from '@shared/types/entities'
 import { TypedEventEmitter } from './app-emitter'
 
 type ThumbnailEvents = {

@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "0d0c67f5-3954-4656-8196-42055ae0c679",
+  "id": "2b186cb6-eb2a-4ac2-98a6-3ad3f6da490a",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "images": {
@@ -110,8 +110,8 @@
           "notNull": true,
           "autoincrement": true
         },
-        "fileId": {
-          "name": "fileId",
+        "imageId": {
+          "name": "imageId",
           "type": "integer",
           "primaryKey": false,
           "notNull": true,
@@ -139,14 +139,22 @@
           "autoincrement": false
         }
       },
-      "indexes": {},
+      "indexes": {
+        "thumbnails_imageId_unique": {
+          "name": "thumbnails_imageId_unique",
+          "columns": [
+            "imageId"
+          ],
+          "isUnique": true
+        }
+      },
       "foreignKeys": {
-        "thumbnails_fileId_images_id_fk": {
-          "name": "thumbnails_fileId_images_id_fk",
+        "thumbnails_imageId_images_id_fk": {
+          "name": "thumbnails_imageId_images_id_fk",
           "tableFrom": "thumbnails",
           "tableTo": "images",
           "columnsFrom": [
-            "fileId"
+            "imageId"
           ],
           "columnsTo": [
             "id"

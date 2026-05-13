@@ -27,9 +27,10 @@ export const images = sqliteTable('images', {
 
 export const thumbnails = sqliteTable('thumbnails', {
   id: int().primaryKey({ autoIncrement: true }),
-  fileId: int()
+  imageId: int()
     .references(() => images.id)
-    .notNull(),
+    .notNull()
+    .unique(),
   height: int().notNull(),
   width: int().notNull(),
   data: blob('data', { mode: 'buffer' }).notNull()

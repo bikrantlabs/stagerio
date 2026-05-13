@@ -4,7 +4,7 @@ import { app, BrowserWindow, ipcMain, shell } from 'electron'
 import { join } from 'path'
 import icon from '../../resources/icon.png?asset'
 import { runMigrations } from './db/db'
-import registerIpcHandlers from './ipc'
+import registerIpcHandlers, { registerImageProtocol } from './ipc'
 function createWindow(): void {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
@@ -57,6 +57,7 @@ app.whenReady().then(async () => {
   ipcMain.on('ping', () => console.log('pong'))
   registerIpcHandlers()
   registerEventHandlers()
+  registerImageProtocol()
 
   // ipcMain.handle('select-folder', async () => {
   //   console.log('IPC WROKING')

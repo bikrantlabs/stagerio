@@ -2,14 +2,17 @@ import { selectFolder } from '@renderer/services/folder.service'
 import { useFolderStore } from '@renderer/store/folder.store'
 
 export const useHandleSelectFolder = () => {
-  const addFolder = useFolderStore((state) => state.addFolder)
+  const replaceFolders = useFolderStore((state) => state.replaceFolders)
+  const setActiveFolder = useFolderStore((state) => state.setActiveFolder)
   const handleSelectFolder = async () => {
     const response = await selectFolder()
 
     if (!response.ok) {
+      window.alert(response.error.message)
       return
     }
-    addFolder(response.data.folderData)
+    replaceFolders(response.data.folderData, response.data.replacedFolderIds)
+    setActiveFolder(response.data.folderData)
   }
   return { handleSelectFolder }
 }

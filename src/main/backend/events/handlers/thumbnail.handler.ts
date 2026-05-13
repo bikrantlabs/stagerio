@@ -18,7 +18,7 @@ export function registerThumbnailEventHandlers() {
     const mapped = results
       .map((res) => ({
         ...res,
-        fileId: res.id
+        imageId: res.id
       }))
       .filter(
         (data) => data.height !== undefined || data.width !== undefined || data.data !== null

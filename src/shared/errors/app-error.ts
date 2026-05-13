@@ -14,3 +14,13 @@ export class FolderAlreadyExistsError extends AppError {
     super('Folder is already being watched.', 'FOLDER_EXISTS', 409)
   }
 }
+
+export class FolderAlreadyIncludedError extends AppError {
+  constructor(parentFolderName: string) {
+    super(
+      `This folder is already included in "${parentFolderName}".`,
+      'FOLDER_ALREADY_INCLUDED',
+      409
+    )
+  }
+}

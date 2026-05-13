@@ -1,4 +1,4 @@
-import { Image } from '@shared/types/entities/image'
+import { Image } from '@shared/types/entities'
 import sharp from 'sharp'
 
 export type GenerateThumbnailWorkerResult = {
@@ -21,10 +21,10 @@ export default async function ({
     }
     const image = sharp(path)
 
-    const thumbnailWidth = Math.round(width * 0.2) // 20% of original
-    const thumbnailHeight = Math.round(height * 0.2)
+    const thumbnailWidth = Math.min(360, width)
+    const thumbnailHeight = Math.max(1, Math.round((thumbnailWidth * height) / width))
     const data = await image
-      .resize(thumbnailWidth, thumbnailHeight, { fit: 'fill' })
+      .resize(thumbnailWidth, thumbnailHeight, { fit: 'inside', withoutEnlargement: true })
       .webp({ quality: 70 })
       .toBuffer()
     return {

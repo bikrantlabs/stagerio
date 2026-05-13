@@ -1,9 +1,7 @@
 import persistFilesWorker from '@backend/workers/persist-files.worker?modulePath'
+import { BrowserWindow } from 'electron'
 import Piscina from 'piscina'
 import { persistEmitter } from '../persist.event'
-import { thumbnailEmitter } from '../thumbnail.event'
-import { Image } from '@shared/types/entities/image'
-import { MAX_THUMBNAIL_GENERATION } from '@lib/constants'
 const pool = new Piscina({
   filename: persistFilesWorker,
   maxThreads: 1 // Just one worker for insert is fine
@@ -12,12 +10,20 @@ const pool = new Piscina({
 export function registerPersistFilesHandler() {
   persistEmitter.on('files:persist', async (files) => {
     try {
-      const result: Image[] = await pool.run(files)
+      const persistedFiles = await pool.run(files)
+      const folderId = files[0]?.folderId
 
-      console.log('Pool finished!', result)
+      if (folderId) {
+        const payload = {
+          folderId,
+          count: persistedFiles.length
+        }
 
-      //   TODO: Emit event to generate thumbnail.
-      thumbnailEmitter.emit('thumbnails:generate', result.slice(0, MAX_THUMBNAIL_GENERATION))
+        persistEmitter.emit('files:persist:done', payload.folderId, payload.count)
+        BrowserWindow.getAllWindows().forEach((window) => {
+          window.webContents.send('gallery:metadata_imported', payload)
+        })
+      }
     } catch (error) {
       console.error('Error persisting files:', error)
     }

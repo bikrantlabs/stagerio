@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 import { Button } from './components/ui/button'
 
@@ -11,25 +11,50 @@ import {
 import { AppSidebar } from './components/app-sidebar'
 
 import { resetDb } from './services/db.service'
-import { getWatchingFolders } from './services/folder.service'
+import { getAllFolders } from './services/folder.service'
 import { useFolderStore } from './store/folder.store'
+import { useGalleryStore } from './store'
+import { ImageGrid } from './components/image-grid'
+import { clearThumbnailCache } from './services/thumbnail-cache'
+import { ImageView } from './components/image-view'
+import { getImageIdFromPath } from './services/router'
 
 function App(): React.JSX.Element {
-  const addFolder = useFolderStore((state) => state.addFolder)
-  const allFolders = useFolderStore((state) => state.folders)
+  const setFolders = useFolderStore((state) => state.setFolders)
+  const setImages = useGalleryStore((state) => state.setImages)
+  const [pathname, setPathname] = useState(window.location.pathname)
 
   useEffect(() => {
-    const fetchWatchingFolders = async () => {
-      const response = await getWatchingFolders()
-
-      if (response.ok) response.data.map((folder) => addFolder(folder))
+    const handleLocationChange = () => {
+      setPathname(window.location.pathname)
     }
 
-    fetchWatchingFolders()
+    window.addEventListener('popstate', handleLocationChange)
+    return () => window.removeEventListener('popstate', handleLocationChange)
   }, [])
+
+  useEffect(() => {
+    const fetchAllFolders = async () => {
+      const response = await getAllFolders()
+      if (response.ok) {
+        setFolders(response.data)
+      }
+    }
+
+    fetchAllFolders()
+  }, [setFolders])
 
   const handleResetDb = async () => {
     await resetDb()
+    clearThumbnailCache()
+    setFolders([])
+    setImages([])
+  }
+
+  const imageId = getImageIdFromPath(pathname)
+
+  if (imageId) {
+    return <ImageView imageId={imageId} />
   }
 
   return (
@@ -43,8 +68,8 @@ function App(): React.JSX.Element {
           <Button onClick={handleResetDb}>Reset DB</Button>
         </div>
 
-        <div className="p-4">
-          <pre>{allFolders && JSON.stringify(allFolders, null, 2)}</pre>
+        <div>
+          <ImageGrid />
         </div>
       </SidebarInset>
     </SidebarProvider>

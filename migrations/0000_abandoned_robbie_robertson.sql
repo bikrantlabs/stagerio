@@ -14,13 +14,14 @@ CREATE TABLE `images` (
 CREATE UNIQUE INDEX `images_path_unique` ON `images` (`path`);--> statement-breakpoint
 CREATE TABLE `thumbnails` (
 	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
-	`fileId` integer NOT NULL,
+	`imageId` integer NOT NULL,
 	`height` integer NOT NULL,
 	`width` integer NOT NULL,
 	`data` blob NOT NULL,
-	FOREIGN KEY (`fileId`) REFERENCES `images`(`id`) ON UPDATE no action ON DELETE no action
+	FOREIGN KEY (`imageId`) REFERENCES `images`(`id`) ON UPDATE no action ON DELETE no action
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX `thumbnails_imageId_unique` ON `thumbnails` (`imageId`);--> statement-breakpoint
 CREATE TABLE `watchedFolders` (
 	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
 	`folderName` text NOT NULL,
