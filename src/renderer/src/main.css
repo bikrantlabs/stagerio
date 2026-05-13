@@ -46,13 +46,6 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* ─────────────────────────────────────────────
-   LIGHT — Creamy & Elegant
-   Background: warm ivory, not clinical white
-   Primary: deep espresso/charcoal
-   Accent: cognac amber
-   Borders: soft warm sand
-───────────────────────────────────────────── */
 :root {
   --radius: 0.5rem;
 
@@ -111,68 +104,60 @@
   --sidebar-ring: oklch(0.62 0.08 60);
 }
 
-/* ─────────────────────────────────────────────
-   DARK — Warm Modern
-   Background: deep warm graphite, not cold navy
-   Surface: layered warm charcoals
-   Primary: warm off-white
-   Accent: muted amber/gold
-   Borders: subtle warm outlines
-───────────────────────────────────────────── */
 .dark {
-  /* Base: deep warm graphite — think high-end studio monitors, not IDE blue */
-  --background: oklch(0.138 0.01 48); /* warm graphite near-black */
-  --foreground: oklch(0.94 0.008 72); /* warm off-white, creamy */
+  /* Base canvas: deep blue-slate — bright enough to feel airy, not cave-like */
+  --background: oklch(0.22 0.018 255); /* mid blue-slate, Eagle's main panel */
+  --foreground: oklch(0.95 0.006 250); /* crisp cool off-white */
 
-  /* Cards: lifted surface with warmth */
-  --card: oklch(0.185 0.01 50);
-  --card-foreground: oklch(0.94 0.008 72);
+  /* Cards: lifted above background — the image grid cells */
+  --card: oklch(0.26 0.016 252);
+  --card-foreground: oklch(0.95 0.006 250);
 
-  /* Popovers: slightly lighter than card */
-  --popover: oklch(0.2 0.01 50);
-  --popover-foreground: oklch(0.94 0.008 72);
+  /* Popovers / dropdowns: floats above everything */
+  --popover: oklch(0.28 0.016 250);
+  --popover-foreground: oklch(0.95 0.006 250);
 
-  /* Primary: soft warm white */
-  --primary: oklch(0.92 0.01 75);
-  --primary-foreground: oklch(0.15 0.012 50);
+  /* Primary: bright clean white — selected states, key actions */
+  --primary: oklch(0.94 0.006 250);
+  --primary-foreground: oklch(0.2 0.018 255);
 
-  /* Secondary: mid-tone warm charcoal */
-  --secondary: oklch(0.24 0.01 50);
-  --secondary-foreground: oklch(0.91 0.008 72);
+  /* Secondary: subtle lifted surface — hover states, tags */
+  --secondary: oklch(0.28 0.018 252);
+  --secondary-foreground: oklch(0.88 0.008 248);
 
-  /* Muted: subtle warm surface */
-  --muted: oklch(0.22 0.008 52);
-  --muted-foreground: oklch(0.62 0.014 66);
+  /* Muted: de-emphasized surfaces and text */
+  --muted: oklch(0.26 0.014 255);
+  --muted-foreground: oklch(0.6 0.014 252);
 
-  /* Accent: warm amber glow (desaturated, sophisticated) */
-  --accent: oklch(0.28 0.022 60);
-  --accent-foreground: oklch(0.92 0.012 74);
+  /* Accent: Eagle's signature selection blue — vibrant indigo */
+  --accent: oklch(0.3 0.022 255);
+  --accent-foreground: oklch(0.92 0.008 248);
 
-  /* Destructive: terracotta-warm red */
-  --destructive: oklch(0.65 0.2 28);
+  /* Destructive: stays vivid red for clarity */
+  --destructive: oklch(0.62 0.22 25);
   --destructive-foreground: oklch(0.98 0 0);
 
-  /* Borders: barely-there warm hairlines */
-  --border: oklch(1 0.006 70 / 9%);
-  --input: oklch(1 0.006 70 / 12%);
-  --ring: oklch(0.6 0.1 62);
+  /* Borders: cool blue-tinted hairlines, subtle but present */
+  --border: oklch(1 0.01 255 / 8%);
+  --input: oklch(1 0.01 255 / 11%);
+  --ring: oklch(0.58 0.18 258); /* indigo focus ring */
 
-  /* Charts: vivid but warm-toned */
-  --chart-1: oklch(0.72 0.16 50); /* amber */
-  --chart-2: oklch(0.66 0.14 162); /* eucalyptus */
-  --chart-3: oklch(0.74 0.15 80); /* golden */
-  --chart-4: oklch(0.6 0.18 295); /* plum */
-  --chart-5: oklch(0.68 0.17 22); /* terra */
+  /* Charts: vivid and saturated — pop against dark slate */
+  --chart-1: oklch(0.68 0.2 258); /* indigo-blue */
+  --chart-2: oklch(0.72 0.18 162); /* mint */
+  --chart-3: oklch(0.76 0.16 80); /* amber */
+  --chart-4: oklch(0.65 0.22 300); /* violet */
+  --chart-5: oklch(0.7 0.18 20); /* coral */
 
-  /* Sidebar: one tier darker than card */
-  --sidebar: oklch(0.155 0.01 48);
-  --sidebar-foreground: oklch(0.94 0.008 72);
-  --sidebar-primary: oklch(0.72 0.14 52);
-  --sidebar-primary-foreground: oklch(0.14 0.01 48);
-  --sidebar-accent: oklch(0.22 0.01 52);
-  --sidebar-accent-foreground: oklch(0.91 0.008 72);
-  --sidebar-border: oklch(1 0.006 70 / 8%);
-  --sidebar-ring: oklch(0.6 0.1 62);
+  /* Sidebar: darkest tier — Eagle's left nav panel */
+  --sidebar: oklch(0.185 0.016 258); /* noticeably darker than background */
+  --sidebar-foreground: oklch(0.88 0.008 252);
+  --sidebar-primary: oklch(0.58 0.2 258); /* indigo for active items */
+  --sidebar-primary-foreground: oklch(0.97 0.004 250);
+  --sidebar-accent: oklch(0.24 0.018 256); /* hover state in sidebar */
+  --sidebar-accent-foreground: oklch(0.92 0.008 250);
+  --sidebar-border: oklch(1 0.01 255 / 6%);
+  --sidebar-ring: oklch(0.58 0.18 258);
 }
 
 body {

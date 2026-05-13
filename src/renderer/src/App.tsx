@@ -1,5 +1,4 @@
-import { FolderData } from '@shared/types/dto/folder.types'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 
 import { Button } from './components/ui/button'
 
@@ -12,31 +11,18 @@ import {
 import { AppSidebar } from './components/app-sidebar'
 
 import { resetDb } from './services/db.service'
-import { getWatchingFolders, selectFolder } from './services/folder.service'
+import { getWatchingFolders } from './services/folder.service'
+import { useFolderStore } from './store/folder.store'
 
 function App(): React.JSX.Element {
-  const [folderPath, setFolderPath] = useState<string | undefined>(undefined)
-
-  const [allFolders, setAllFolders] = useState<FolderData[] | undefined>(undefined)
-
-  const handleSelectFolder = async (): Promise<void> => {
-    const response = await selectFolder()
-
-    if (!response.ok) {
-      setFolderPath(response.error.message)
-      return
-    }
-
-    setFolderPath(response.data.folderData.folderPath)
-  }
+  const addFolder = useFolderStore((state) => state.addFolder)
+  const allFolders = useFolderStore((state) => state.folders)
 
   useEffect(() => {
     const fetchWatchingFolders = async () => {
       const response = await getWatchingFolders()
 
-      if (response.ok) {
-        setAllFolders(response.data)
-      }
+      if (response.ok) response.data.map((folder) => addFolder(folder))
     }
 
     fetchWatchingFolders()
@@ -48,21 +34,17 @@ function App(): React.JSX.Element {
 
   return (
     <SidebarProvider>
-      <AppSidebar folders={allFolders} />
+      <AppSidebar />
 
       <SidebarInset>
         <div className="flex items-center gap-2 border-b p-4">
           <SidebarTrigger />
-
-          <Button onClick={handleSelectFolder}>Select Folder</Button>
 
           <Button onClick={handleResetDb}>Reset DB</Button>
         </div>
 
         <div className="p-4">
           <pre>{allFolders && JSON.stringify(allFolders, null, 2)}</pre>
-
-          {folderPath && <p className="mt-4">Selected: {folderPath}</p>}
         </div>
       </SidebarInset>
     </SidebarProvider>
