@@ -5,8 +5,8 @@ export interface Image {
   size: string
   birthDate: string
   folderId: number
-  height: number | null
-  width: number | null
+  height: number
+  width: number
 }
 export interface Thumbnail {
   id: number

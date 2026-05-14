@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 
 import { Button } from './components/ui/button'
 
@@ -10,28 +10,16 @@ import {
 
 import { AppSidebar } from './components/app-sidebar'
 
+import { ImageGrid } from './components/image-grid'
 import { resetDb } from './services/db.service'
 import { getAllFolders } from './services/folder.service'
-import { useFolderStore } from './store/folder.store'
-import { useGalleryStore } from './store'
-import { ImageGrid } from './components/image-grid'
 import { clearThumbnailCache } from './services/thumbnail-cache'
-import { ImageView } from './components/image-view'
-import { getImageIdFromPath } from './services/router'
+import { useGalleryStore } from './store'
+import { useFolderStore } from './store/folder.store'
 
 function App(): React.JSX.Element {
   const setFolders = useFolderStore((state) => state.setFolders)
   const setImages = useGalleryStore((state) => state.setImages)
-  const [pathname, setPathname] = useState(window.location.pathname)
-
-  useEffect(() => {
-    const handleLocationChange = () => {
-      setPathname(window.location.pathname)
-    }
-
-    window.addEventListener('popstate', handleLocationChange)
-    return () => window.removeEventListener('popstate', handleLocationChange)
-  }, [])
 
   useEffect(() => {
     const fetchAllFolders = async () => {
@@ -51,24 +39,18 @@ function App(): React.JSX.Element {
     setImages([])
   }
 
-  const imageId = getImageIdFromPath(pathname)
-
-  if (imageId) {
-    return <ImageView imageId={imageId} />
-  }
-
   return (
     <SidebarProvider>
       <AppSidebar />
 
       <SidebarInset>
-        <div className="flex items-center gap-2 border-b p-4">
+        <div className="flex items-center gap-2 p-4 w-fit">
           <SidebarTrigger />
 
           <Button onClick={handleResetDb}>Reset DB</Button>
         </div>
 
-        <div>
+        <div className="border-t">
           <ImageGrid />
         </div>
       </SidebarInset>

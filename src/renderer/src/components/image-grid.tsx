@@ -3,7 +3,7 @@ import { ImageMetadata } from '@shared/types/dto/gallery.types'
 import { useGalleryStore } from '@renderer/store'
 import { useFolderStore } from '@renderer/store/folder.store'
 import { getImageMetadata } from '@renderer/services/gallery.service'
-import { navigateTo } from '@renderer/services/router'
+// import { navigateTo } from '@renderer/services/router'
 import {
   clearThumbnailCache,
   ensureCachedThumbnails,
@@ -11,6 +11,7 @@ import {
 } from '@renderer/services/thumbnail-cache'
 import { useThumbnail } from '@renderer/hooks/use-thumbnail'
 import { memo, useCallback, useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router'
 
 const GAP = 12
 const MIN_COLUMN_WIDTH = 220
@@ -65,9 +66,9 @@ const ImageTile = memo(function ImageTile({
   const thumbnail = useThumbnail(image.id)
 
   return (
-    <button
+    <Link
       className="group relative block w-full overflow-hidden rounded-md border bg-card text-left shadow-sm"
-      onClick={() => navigateTo(`/image/${image.id}`)}
+      to={`/image/${image.id}`}
       style={{ height }}
       title={image.name}
     >
@@ -75,7 +76,7 @@ const ImageTile = memo(function ImageTile({
       <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent p-2 transition-opacity opacity-100">
         <div className="truncate text-xs font-medium text-white">{image.name}</div>
       </div>
-    </button>
+    </Link>
   )
 })
 

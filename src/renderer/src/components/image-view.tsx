@@ -1,24 +1,21 @@
-import { ImageMetadata } from '@shared/types/dto/gallery.types'
-import { ArrowLeftIcon, HouseIcon } from '@phosphor-icons/react'
-import { Button } from './ui/button'
 import { getImage } from '@renderer/services/gallery.service'
-import { navigateTo } from '@renderer/services/router'
 import { useGalleryStore } from '@renderer/store'
-import { useEffect, useMemo, useState } from 'react'
+import { useEditorStore } from '@renderer/store/editor.store'
+import { useEffect, useState } from 'react'
+import { Canvas } from './editor/canvas'
 
-function toFileUrl(filePath: string): string {
-  return `app-image://${encodeURIComponent(filePath)}`
-}
 export function ImageView({ imageId }: { imageId: number }) {
   const cachedImage = useGalleryStore((state) => state.images.find((image) => image.id === imageId))
-  const [fetchedImage, setFetchedImage] = useState<ImageMetadata | null>(null)
+  const activeEditingImage = useEditorStore((state) => state.activeEditingImage)
+  const setActiveEditingImage = useEditorStore((state) => state.setActiveEditingImage)
+
   const [isLoading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const image = cachedImage ?? fetchedImage
-  const imageUrl = useMemo(() => (image ? toFileUrl(image.path) : ''), [image])
 
   useEffect(() => {
     if (cachedImage) {
+      console.log('Cached image found', cachedImage)
+      setActiveEditingImage(cachedImage)
       return
     }
 
@@ -32,7 +29,7 @@ export function ImageView({ imageId }: { imageId: number }) {
       if (ignore) return
 
       if (response.ok && response.data) {
-        setFetchedImage(response.data)
+        setActiveEditingImage(response.data)
       } else if (response.ok) {
         setError('Image not found')
       } else {
@@ -47,38 +44,19 @@ export function ImageView({ imageId }: { imageId: number }) {
     return () => {
       ignore = true
     }
-  }, [cachedImage, imageId])
+  }, [cachedImage, imageId, setActiveEditingImage])
 
   return (
-    <div className="flex h-screen flex-col bg-background">
-      <div className="flex items-center gap-2 border-b p-4">
-        <Button variant="outline" onClick={() => window.history.back()}>
-          <ArrowLeftIcon className="size-4" />
-          Back
-        </Button>
-        <Button variant="outline" onClick={() => navigateTo('/')}>
-          <HouseIcon className="size-4" />
-          Home
-        </Button>
-        {image && <div className="ml-2 truncate text-sm font-medium">{image.name}</div>}
-      </div>
+    <div className="flex flex-col flex-1 min-h-0 min-w-0 p-4">
+      {isLoading && <div className="text-sm text-muted-foreground">Loading image...</div>}
 
-      <div className="flex min-h-0 flex-1 items-center justify-center p-4">
-        {isLoading && <div className="text-sm text-muted-foreground">Loading image...</div>}
+      {!isLoading && error && <div className="text-sm text-destructive">{error}</div>}
 
-        {!isLoading && error && <div className="text-sm text-destructive">{error}</div>}
-
-        {!isLoading && image && (
-          <div className="flex h-full w-full items-center justify-center overflow-auto rounded-md border bg-card p-4">
-            <img
-              src={imageUrl}
-              alt={image.name}
-              className="max-h-none max-w-none"
-              draggable={false}
-            />
-          </div>
-        )}
-      </div>
+      {activeEditingImage && (
+        <div className="relative flex flex-1 min-h-0 min-w-0 rounded-md border bg-card p-4">
+          <Canvas />
+        </div>
+      )}
     </div>
   )
 }
