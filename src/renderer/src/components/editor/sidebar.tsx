@@ -13,6 +13,7 @@ import { Button } from '../ui/button'
 import { BackgroundColorTabs } from './background-color-tabs'
 import { PaddingControl } from './padding-control'
 import { BorderControl } from './border-control'
+import { ShadowControl } from './shadow-control'
 
 export function EditorSidebar(): React.JSX.Element {
   return (
@@ -66,6 +67,20 @@ export function EditorSidebar(): React.JSX.Element {
             <SidebarMenu>
               <SidebarMenuItem>
                 <BorderControl />
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        {/* Shadow */}
+        <SidebarGroup>
+          <SidebarGroupLabel className="font-semibold text-foreground">
+            <span>Shadows</span>
+          </SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <ShadowControl />
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>

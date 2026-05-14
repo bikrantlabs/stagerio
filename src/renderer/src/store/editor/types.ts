@@ -5,6 +5,13 @@ export type SOLID_COLOR = {
   alpha: number
 }
 
+export type Shadow = {
+  x: number
+  y: number
+  blur: number
+  color: SOLID_COLOR
+}
+
 export const DEFAULT_PADDING = 32
 export const DEFAULT_IMAGE_BORDER_RADIUS = 8
 export const DEFAULT_BORDER_WIDTH = 1
@@ -20,39 +27,11 @@ export const SAVED_BACKGROUND: SOLID_COLOR[] = [
   { hex: '#F59E0B', alpha: 1 }
 ]
 
-type ImageState = {
-  activeEditingImage: Image | null
-  setActiveEditingImage: (image: Image) => void
+export const DEFAULT_SHADOW: Shadow = {
+  color: { hex: '#000000', alpha: 0.5 },
+  blur: 10,
+  x: 5,
+  y: 5
 }
 
-type BackgroundState = {
-  backgroundType: 'solid' | 'image' | 'gradient'
-  savedBackgroundSwatches: SOLID_COLOR[]
-  activeBackgroundSwatch: SOLID_COLOR
-
-  setBackgroundType: (type: 'solid' | 'image' | 'gradient') => void
-  setSavedBackgroundSwatches: (swatches: SOLID_COLOR[]) => void
-  setActiveBackgroundSwatch: (swatch: SOLID_COLOR) => void
-  addBackgroundSwatch: (swatch: SOLID_COLOR) => void
-}
-
-type BorderState = {
-  imageBorderRadius: number
-  borderColor: SOLID_COLOR
-  savedBorderColors: SOLID_COLOR[]
-  borderWidth: number
-
-  setImageBorderRadius: (radius: number) => void
-  setBorderColor: (color: SOLID_COLOR) => void
-  setSavedBorderColors: (colors: SOLID_COLOR[]) => void
-  addBorderColor: (swatch: SOLID_COLOR) => void
-  setBorderWidth: (width: number) => void
-}
-
-// Padding:
-type PaddingState = {
-  padding: number
-  setPadding: (padding: number) => void
-}
-
-export interface EditorState extends ImageState, BackgroundState, BorderState, PaddingState {}
+export type { Image }

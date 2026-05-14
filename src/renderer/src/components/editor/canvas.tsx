@@ -14,6 +14,7 @@ export function Canvas() {
   const borderColor = useEditorStore((state) => state.borderColor)
   const borderRadius = useEditorStore((state) => state.imageBorderRadius)
   const borderWidth = useEditorStore((state) => state.borderWidth)
+  const shadow = useEditorStore((state) => state.shadow)
 
   const stageRef = useRef<Konva.Stage>(null)
 
@@ -43,12 +44,12 @@ export function Canvas() {
             />
             <Image
               cornerRadius={borderRadius}
-              shadowColor="black"
+              shadowColor={shadow.color.hex}
+              shadowBlur={shadow.blur}
+              shadowOffset={{ x: shadow.x, y: shadow.y }}
+              shadowOpacity={shadow.color.alpha}
               stroke={borderColor.hex}
               strokeWidth={borderWidth}
-              shadowBlur={0}
-              shadowOffset={{ x: 6, y: 6 }}
-              shadowOpacity={0.8}
               x={offsetX}
               y={offsetY}
               image={image}
