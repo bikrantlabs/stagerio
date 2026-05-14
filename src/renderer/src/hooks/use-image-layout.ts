@@ -1,6 +1,5 @@
+import { useEditorStore } from '@renderer/store/editor/editor.store'
 import { useMemo } from 'react'
-
-export const PADDING = 32
 
 interface ImageDimensions {
   width: number
@@ -36,6 +35,8 @@ export function useImageLayout(
   image: ImageDimensions | null,
   container: ContainerSize
 ): ImageLayout {
+  const PADDING = useEditorStore((state) => state.padding)
+  console.log('Padding changes', PADDING)
   return useMemo(() => {
     if (!image || container.width === 0 || container.height === 0) return EMPTY_LAYOUT
 
@@ -57,5 +58,5 @@ export function useImageLayout(
       offsetY: (stageHeight - imageHeight) / 2,
       scale
     }
-  }, [image, container])
+  }, [image, container, PADDING])
 }

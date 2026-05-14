@@ -1,6 +1,6 @@
 import { useContainerSize } from '@renderer/hooks/use-container.size'
-import { PADDING, useImageLayout } from '@renderer/hooks/use-image-layout'
-import { useEditorStore } from '@renderer/store/editor.store'
+import { useImageLayout } from '@renderer/hooks/use-image-layout'
+import { useEditorStore } from '@renderer/store/editor/editor.store'
 import { toFileUrl } from '@renderer/utils'
 import Konva from 'konva'
 import { useMemo, useRef } from 'react'
@@ -9,14 +9,22 @@ import useImage from 'use-image'
 
 export function Canvas() {
   const activeImage = useEditorStore((state) => state.activeEditingImage)
+  const activeBackgroundSwatch = useEditorStore((state) => state.activeBackgroundSwatch)
+  const PADDING = useEditorStore((state) => state.padding)
+  const borderColor = useEditorStore((state) => state.borderColor)
+  const borderRadius = useEditorStore((state) => state.imageBorderRadius)
+  const borderWidth = useEditorStore((state) => state.borderWidth)
+
   const stageRef = useRef<Konva.Stage>(null)
 
   const imageUrl = useMemo(() => (activeImage ? toFileUrl(activeImage.path) : ''), [activeImage])
   const [image] = useImage(imageUrl)
 
   const { measuredRef, containerSize } = useContainerSize()
-  const { stageWidth, stageHeight, imageWidth, imageHeight, offsetX, offsetY, scale } =
-    useImageLayout(activeImage ?? null, containerSize)
+  const { stageWidth, stageHeight, imageWidth, imageHeight, offsetX, offsetY } = useImageLayout(
+    activeImage ?? null,
+    containerSize
+  )
 
   if (!activeImage) return <div>Image not found</div>
 
@@ -30,10 +38,17 @@ export function Canvas() {
               y={offsetY - PADDING}
               width={imageWidth + PADDING * 2}
               height={imageHeight + PADDING * 2}
-              fill="green"
+              fill={activeBackgroundSwatch.hex}
+              opacity={activeBackgroundSwatch.alpha}
             />
             <Image
-              cornerRadius={16}
+              cornerRadius={borderRadius}
+              shadowColor="black"
+              stroke={borderColor.hex}
+              strokeWidth={borderWidth}
+              shadowBlur={0}
+              shadowOffset={{ x: 6, y: 6 }}
+              shadowOpacity={0.8}
               x={offsetX}
               y={offsetY}
               image={image}

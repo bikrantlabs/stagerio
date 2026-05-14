@@ -11,15 +11,16 @@ import {
 import { Link } from 'react-router'
 import { Button } from '../ui/button'
 import { BackgroundColorTabs } from './background-color-tabs'
+import { PaddingControl } from './padding-control'
+import { BorderControl } from './border-control'
 
 export function EditorSidebar(): React.JSX.Element {
   return (
     <Sidebar>
       <SidebarContent>
+        {/* Home */}
         <SidebarGroup>
-          <SidebarGroupLabel
-          //   className={cn(activeFolder.folderPath === defaultAllFolder.folderPath && 'bg-accent')}
-          >
+          <SidebarGroupLabel>
             <Link to="/">
               <Button variant="outline">
                 <HouseIcon className="size-4" />
@@ -27,18 +28,46 @@ export function EditorSidebar(): React.JSX.Element {
               </Button>
             </Link>
           </SidebarGroupLabel>
-          <SidebarGroupLabel
-            className="font-semibold text-foreground"
-            //   className={cn(activeFolder.folderPath === defaultAllFolder.folderPath && 'bg-accent')}
-          >
+        </SidebarGroup>
+
+        {/* Backgrounds */}
+        <SidebarGroup>
+          <SidebarGroupLabel className="font-semibold text-foreground">
             <span>Backgrounds</span>
           </SidebarGroupLabel>
-          <SidebarMenuItem>
-            <BackgroundColorTabs />
-          </SidebarMenuItem>
-
           <SidebarGroupContent>
-            <SidebarMenu></SidebarMenu>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <BackgroundColorTabs />
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        {/* Padding */}
+        <SidebarGroup>
+          <SidebarGroupLabel className="font-semibold text-foreground">
+            <span>Padding</span>
+          </SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <PaddingControl />
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        {/* Borders */}
+        <SidebarGroup>
+          <SidebarGroupLabel className="font-semibold text-foreground">
+            <span>Borders</span>
+          </SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <BorderControl />
+              </SidebarMenuItem>
+            </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>

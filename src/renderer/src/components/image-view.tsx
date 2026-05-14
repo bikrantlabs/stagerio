@@ -1,6 +1,6 @@
 import { getImage } from '@renderer/services/gallery.service'
 import { useGalleryStore } from '@renderer/store'
-import { useEditorStore } from '@renderer/store/editor.store'
+import { useEditorStore } from '@renderer/store/editor/editor.store'
 import { useEffect, useState } from 'react'
 import { Canvas } from './editor/canvas'
 

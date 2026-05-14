@@ -7,16 +7,18 @@ import { Button } from './button'
 import { Input } from './input'
 import { PaletteIcon } from '@phosphor-icons/react'
 import { cn } from '@renderer/utils'
-import { SOLID_COLOR_SWATCH } from '@renderer/store/editor.store'
+import { SOLID_COLOR } from '@renderer/store/editor/types'
 
 export interface ColorPickerProps {
   /** Controlled color value (HEX format + alpha). Omit for uncontrolled usage. */
-  value?: SOLID_COLOR_SWATCH
+  value?: SOLID_COLOR
   /** Called whenever the color changes. */
-  onChange?: (color: SOLID_COLOR_SWATCH) => void
-  onSave?: (color: SOLID_COLOR_SWATCH) => void
+  onChange?: (color: SOLID_COLOR) => void
+  onSave?: (color: SOLID_COLOR) => void
   /** Extra Tailwind classes forwarded to the trigger button. */
   triggerClassName?: string
+
+  hideAlphaPicker?: boolean
 }
 
 // Constant
@@ -106,55 +108,14 @@ function AlphaSlider({ hex, alpha, onChange }: AlphaSliderProps) {
   )
 }
 
-// Saved Swatches
-
-// function SavedSwatches({ saved, activeColor, onSelect, onAdd }: SavedSwatchesProps) {
-//   return (
-//     <div>
-//       <div className="flex items-center justify-between mb-2">
-//         <span className="text-xs font-medium text-muted-foreground">Saved</span>
-//         <button
-//           onClick={onAdd}
-//           className="flex items-center gap-1 text-xs font-medium text-primary hover:opacity-70 transition-opacity"
-//         >
-//           <span>+</span> Add
-//         </button>
-//       </div>
-//       <div className="flex flex-wrap gap-1.5">
-//         {saved.map((color, i) => (
-//           <button
-//             key={i}
-//             onClick={() => onSelect(color)}
-//             className={cn(
-//               'w-6 h-6 rounded-full border-2 transition-all hover:scale-110 relative overflow-hidden',
-//               activeColor.hex.toLowerCase() === color.hex.toLowerCase() &&
-//                 activeColor.alpha === color.alpha
-//                 ? 'border-primary ring-2 ring-primary/30'
-//                 : 'border-transparent'
-//             )}
-//             title={`${color.hex} - ${Math.round(color.alpha * 100)}%`}
-//           >
-//             <div className="absolute inset-0" style={CHECKERBOARD_STYLE} />
-//             <div
-//               className="absolute inset-0 rounded-full"
-//               style={{ backgroundColor: color.hex, opacity: color.alpha }}
-//             />
-//           </button>
-//         ))}
-//       </div>
-//     </div>
-//   )
-// }
-
-// Color Picker
-
 interface ColorPickerPanelProps {
-  color: SOLID_COLOR_SWATCH
-  onChange: (color: SOLID_COLOR_SWATCH) => void
-  onSave?: (color: SOLID_COLOR_SWATCH) => void
+  color: SOLID_COLOR
+  onChange: (color: SOLID_COLOR) => void
+  onSave?: (color: SOLID_COLOR) => void
+  hideAlphaPicker?: boolean
 }
 
-function ColorPickerPanel({ color, onChange, onSave }: ColorPickerPanelProps) {
+function ColorPickerPanel({ color, onChange, hideAlphaPicker, onSave }: ColorPickerPanelProps) {
   const [draftInput, setDraftInput] = useState<string | null>(null)
   const [inputError, setInputError] = useState<boolean>(false)
 
@@ -181,7 +142,9 @@ function ColorPickerPanel({ color, onChange, onSave }: ColorPickerPanelProps) {
       </div>
 
       {/* Alpha slider */}
-      <AlphaSlider hex={normalizedHex} alpha={color.alpha} onChange={handleAlphaChange} />
+      {!hideAlphaPicker && (
+        <AlphaSlider hex={normalizedHex} alpha={color.alpha} onChange={handleAlphaChange} />
+      )}
 
       {/* Color input row */}
       <div className="flex items-center gap-2">
@@ -262,15 +225,21 @@ function ColorPickerPanel({ color, onChange, onSave }: ColorPickerPanelProps) {
 
 // ─── Public Component ─────────────────────────────────────────────────────────
 
-export function ColorPicker({ value, onChange, onSave, triggerClassName }: ColorPickerProps) {
-  const [internalColor, setInternalColor] = useState<SOLID_COLOR_SWATCH>(
+export function ColorPicker({
+  value,
+  onChange,
+  onSave,
+  hideAlphaPicker,
+  triggerClassName
+}: ColorPickerProps) {
+  const [internalColor, setInternalColor] = useState<SOLID_COLOR>(
     value ?? { hex: '#7B56D9', alpha: 1 }
   )
 
   const color = value ?? internalColor
   const normalizedHex = normalizeHex(color.hex)
 
-  function handleChange(newColor: SOLID_COLOR_SWATCH) {
+  function handleChange(newColor: SOLID_COLOR) {
     const normalized = { hex: normalizeHex(newColor.hex), alpha: newColor.alpha }
     setInternalColor(normalized)
     onChange?.(normalized)
@@ -304,7 +273,12 @@ export function ColorPicker({ value, onChange, onSave, triggerClassName }: Color
         }
       ></PopoverTrigger>
       <PopoverContent className="p-0 w-auto shadow-xl border-border" align="start" sideOffset={8}>
-        <ColorPickerPanel color={color} onChange={handleChange} onSave={onSave} />
+        <ColorPickerPanel
+          color={color}
+          onChange={handleChange}
+          onSave={onSave}
+          hideAlphaPicker={hideAlphaPicker}
+        />
       </PopoverContent>
     </Popover>
   )

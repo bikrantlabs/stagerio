@@ -1,4 +1,4 @@
-import { useEditorStore } from '@renderer/store/editor.store'
+import { useEditorStore } from '@renderer/store/editor/editor.store'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip'
 import { ColorPicker } from '../ui/color-picker'
@@ -6,13 +6,13 @@ import { ColorPicker } from '../ui/color-picker'
 export function BackgroundColorTabs() {
   return (
     <Tabs defaultValue="solid" className="w-full">
-      <TabsList className={'w-full'}>
+      <TabsList className={'w-full mb-2'}>
         <TabsTrigger value="solid">Solid</TabsTrigger>
         <TabsTrigger value="gradient">Gradient</TabsTrigger>
         <TabsTrigger value="image">Image</TabsTrigger>
       </TabsList>
       <TabsContent value="solid">
-        <span className="font-semibold">Saved</span>
+        <span className="font-medium text-sidebar-foreground/70">Saved Backgrounds</span>
         <SolidBackgroundColor />
       </TabsContent>
       <TabsContent value="gradient">Make changes to your gradient background here.</TabsContent>
@@ -22,18 +22,21 @@ export function BackgroundColorTabs() {
 }
 
 function SolidBackgroundColor() {
-  const savedSwatches = useEditorStore((state) => state.savedSwatches)
-  const addSwatch = useEditorStore((state) => state.saveSwatch)
+  const savedBackgroundSwatches = useEditorStore((state) => state.savedBackgroundSwatches)
+  const addBackgroundSwatch = useEditorStore((state) => state.addBackgroundSwatch)
+  const setActiveBackgroundSwatch = useEditorStore((state) => state.setActiveBackgroundSwatch)
+  const activeBackgroundSwatch = useEditorStore((state) => state.activeBackgroundSwatch)
   return (
-    <div className="border  rounded p-2 bg-card">
+    <div className="border rounded p-2 bg-card">
       <div className="flex flex-wrap mb-2 gap-2">
-        {savedSwatches.map((color) => (
+        {savedBackgroundSwatches.map((color) => (
           <Tooltip key={color.hex + color.alpha}>
-            <TooltipTrigger>
-              <div
-                style={{ backgroundColor: color.hex, opacity: color.alpha }}
-                className="h-8 w-8 rounded-full"
-              ></div>
+            <TooltipTrigger
+              style={{ backgroundColor: color.hex, opacity: color.alpha }}
+              className="h-8 w-8 rounded-full"
+              onClick={() => setActiveBackgroundSwatch(color)}
+            >
+              {/* <button></button> */}
             </TooltipTrigger>
             <TooltipContent>
               <p>{`${color.hex} - ${Math.round(color.alpha * 100)}%`}</p>
@@ -41,7 +44,12 @@ function SolidBackgroundColor() {
           </Tooltip>
         ))}
       </div>
-      <ColorPicker triggerClassName="w-full" onSave={(color) => addSwatch(color)} />
+      <ColorPicker
+        triggerClassName="w-full"
+        value={activeBackgroundSwatch}
+        onChange={(swatch) => setActiveBackgroundSwatch(swatch)}
+        onSave={(color) => addBackgroundSwatch(color)}
+      />
     </div>
   )
 }
