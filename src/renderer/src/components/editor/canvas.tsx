@@ -15,7 +15,9 @@ export function Canvas() {
   const borderRadius = useEditorStore((state) => state.imageBorderRadius)
   const borderWidth = useEditorStore((state) => state.borderWidth)
   const shadow = useEditorStore((state) => state.shadow)
-
+  const backgroundEnabled = useEditorStore((state) => state.backgroundEnabled)
+  const borderEnabled = useEditorStore((state) => state.borderEnabled)
+  const shadowEnabled = useEditorStore((state) => state.shadowEnabled)
   const stageRef = useRef<Konva.Stage>(null)
 
   const imageUrl = useMemo(() => (activeImage ? toFileUrl(activeImage.path) : ''), [activeImage])
@@ -41,6 +43,7 @@ export function Canvas() {
               height={imageHeight + PADDING * 2}
               fill={activeBackgroundSwatch.hex}
               opacity={activeBackgroundSwatch.alpha}
+              visible={backgroundEnabled}
             />
             <Image
               cornerRadius={borderRadius}
@@ -49,7 +52,8 @@ export function Canvas() {
               shadowOffset={{ x: shadow.x, y: shadow.y }}
               shadowOpacity={shadow.color.alpha}
               stroke={borderColor.hex}
-              strokeWidth={borderWidth}
+              shadowEnabled={shadowEnabled}
+              strokeWidth={borderEnabled ? borderWidth : 0}
               x={offsetX}
               y={offsetY}
               image={image}

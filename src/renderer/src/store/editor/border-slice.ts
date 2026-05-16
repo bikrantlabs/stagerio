@@ -8,13 +8,13 @@ import {
 
 export type BorderSlice = {
   imageBorderRadius: number
-  borderRadiusEnabled: boolean
+  borderEnabled: boolean
   borderColor: SOLID_COLOR
   savedBorderColors: SOLID_COLOR[]
   borderWidth: number
 
   setImageBorderRadius: (radius: number) => void
-  setBorderRadiusEnabled: (enabled: boolean) => void
+  setBorderEnabled: (enabled: boolean) => void
   setBorderColor: (color: SOLID_COLOR) => void
   setSavedBorderColors: (colors: SOLID_COLOR[]) => void
   addBorderColor: (color: SOLID_COLOR) => void
@@ -27,14 +27,14 @@ function isSameColor(a: SOLID_COLOR, b: SOLID_COLOR): boolean {
 
 export const createBorderSlice: StateCreator<BorderSlice, [], [], BorderSlice> = (set) => ({
   imageBorderRadius: DEFAULT_IMAGE_BORDER_RADIUS,
-  borderRadiusEnabled: true,
+  borderEnabled: true,
   borderColor: { alpha: 1, hex: '#000000' },
   savedBorderColors: SAVED_BACKGROUND,
   borderWidth: DEFAULT_BORDER_WIDTH,
 
   setImageBorderRadius: (radius) => set({ imageBorderRadius: radius }),
 
-  setBorderRadiusEnabled: (enabled) => set({ borderRadiusEnabled: enabled }),
+  setBorderEnabled: (enabled) => set({ borderEnabled: enabled }),
 
   setBorderColor: (color) => set({ borderColor: color }),
 

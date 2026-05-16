@@ -53,7 +53,7 @@ export function ImageView({ imageId }: { imageId: number }) {
       {!isLoading && error && <div className="text-sm text-destructive">{error}</div>}
 
       {activeEditingImage && (
-        <div className="relative flex flex-1 min-h-0 min-w-0 rounded-md border bg-card p-4">
+        <div className="relative flex flex-1 min-h-0 min-w-0 rounded-md p-4">
           <Canvas />
         </div>
       )}

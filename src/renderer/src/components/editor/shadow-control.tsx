@@ -4,6 +4,8 @@ import { ColorPicker } from '../ui/color-picker'
 import { Tooltip, TooltipTrigger } from '../ui/tooltip'
 import { TooltipContent } from '../ui/tooltop'
 import { Label } from '../ui/label'
+import { cn } from '@renderer/utils'
+import { ColorCircle } from './color-circle'
 
 export function ShadowControl() {
   const savedShadowColors = useEditorStore((state) => state.savedShadowColors)
@@ -12,19 +14,32 @@ export function ShadowControl() {
 
   const setShadow = useEditorStore((state) => state.setShadow)
   const shadow = useEditorStore((state) => state.shadow)
+  const shadowEnabled = useEditorStore((state) => state.shadowEnabled)
 
   //   const offsetX = useEditorStore(state=>state.sha)
 
+  if (!shadowEnabled) return null
+
   return (
-    <div className="border rounded p-2 bg-card">
+    <div className="relative border rounded p-2 bg-card">
+      <div
+        className={cn(
+          'shadow-overlay absolute inset-0 bg-primary/10 hidden rounded pointer-events-none transition-all',
+          !shadowEnabled && 'block'
+        )}
+      ></div>
       <div className="flex flex-wrap mb-2 gap-2">
         {savedShadowColors.map((color) => (
-          <Tooltip key={color.hex + color.alpha}>
+          <Tooltip key={color.hex + color.alpha} disabled={!shadowEnabled}>
             <TooltipTrigger
-              style={{ backgroundColor: color.hex, opacity: color.alpha }}
-              className="h-8 w-8 rounded-full"
+              disabled={!shadowEnabled}
               onClick={() => setShadow({ ...shadow, color })}
-            ></TooltipTrigger>
+            >
+              <ColorCircle
+                color={color}
+                isActive={color.hex === shadow.color.hex && color.alpha === shadow.color.alpha}
+              />
+            </TooltipTrigger>
             <TooltipContent>
               <p>{`${color.hex} - ${Math.round(color.alpha * 100)}%`}</p>
             </TooltipContent>
@@ -36,6 +51,7 @@ export function ShadowControl() {
           <div className="space-y-2">
             <Label htmlFor="x-offset">X Offset</Label>
             <Input
+              disabled={!shadowEnabled}
               id="x-offset"
               min={0}
               className=""
@@ -47,6 +63,7 @@ export function ShadowControl() {
           <div className="space-y-2">
             <Label htmlFor="y-offset">Y Offset</Label>
             <Input
+              disabled={!shadowEnabled}
               id="y-offset"
               min={0}
               className=""
@@ -59,6 +76,7 @@ export function ShadowControl() {
         <div className="space-y-2 mb-4">
           <Label htmlFor="blur">Shadow Blur</Label>
           <Input
+            disabled={!shadowEnabled}
             id="blur"
             min={0}
             className=""
@@ -68,6 +86,7 @@ export function ShadowControl() {
           />
         </div>
         <ColorPicker
+          disabled={!shadowEnabled}
           triggerClassName="flex w-full flex-1"
           value={shadow.color}
           onChange={(swatch) => setShadow({ ...shadow, color: swatch })}

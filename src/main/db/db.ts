@@ -5,6 +5,7 @@ import { migrate } from 'drizzle-orm/libsql/migrator'
 import { DB_PATH, MIGRATIONS_PATH, STAGERIO_DIR } from '@lib/constants'
 import fs from 'fs'
 import * as schema from './schema'
+import { seed } from './seed'
 
 function ensureDirectories(): void {
   if (!fs.existsSync(STAGERIO_DIR)) {
@@ -39,6 +40,8 @@ export async function runMigrations() {
   })
 
   console.log('[DB] Migrations applied')
+
+  await seed()
 }
 
 export type Db = ReturnType<typeof getDb>

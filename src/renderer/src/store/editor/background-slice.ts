@@ -2,10 +2,12 @@ import { StateCreator } from 'zustand'
 import { SAVED_BACKGROUND, SOLID_COLOR } from './types'
 
 export type BackgroundSlice = {
+  backgroundEnabled: boolean
   backgroundType: 'solid' | 'image' | 'gradient'
   savedBackgroundSwatches: SOLID_COLOR[]
   activeBackgroundSwatch: SOLID_COLOR
 
+  setEnableBackground: (enable: boolean) => void
   setBackgroundType: (type: 'solid' | 'image' | 'gradient') => void
   setSavedBackgroundSwatches: (swatches: SOLID_COLOR[]) => void
   setActiveBackgroundSwatch: (swatch: SOLID_COLOR) => void
@@ -22,8 +24,10 @@ export const createBackgroundSlice: StateCreator<BackgroundSlice, [], [], Backgr
   backgroundType: 'solid',
   savedBackgroundSwatches: SAVED_BACKGROUND,
   activeBackgroundSwatch: SAVED_BACKGROUND[0],
+  backgroundEnabled: true,
 
   setBackgroundType: (type) => set({ backgroundType: type }),
+  setEnableBackground: (enable) => set({ backgroundEnabled: enable }),
 
   setSavedBackgroundSwatches: (swatches) => set({ savedBackgroundSwatches: swatches }),
 

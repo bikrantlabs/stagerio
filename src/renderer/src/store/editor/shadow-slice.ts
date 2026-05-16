@@ -19,7 +19,7 @@ function isSameColor(a: SOLID_COLOR, b: SOLID_COLOR): boolean {
 export const createShadowSlice: StateCreator<ShadowSlice, [], [], ShadowSlice> = (set) => ({
   shadow: DEFAULT_SHADOW,
   shadowEnabled: true,
-  savedShadowColors: SAVED_BACKGROUND,
+  savedShadowColors: [{ hex: '#000000', alpha: 0.5 }, ...SAVED_BACKGROUND],
 
   setShadow: (shadow) => set({ shadow }),
 

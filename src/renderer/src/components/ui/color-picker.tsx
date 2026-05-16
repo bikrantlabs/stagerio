@@ -15,6 +15,7 @@ export interface ColorPickerProps {
   /** Called whenever the color changes. */
   onChange?: (color: SOLID_COLOR) => void
   onSave?: (color: SOLID_COLOR) => void
+  disabled?: boolean
   /** Extra Tailwind classes forwarded to the trigger button. */
   triggerClassName?: string
 
@@ -229,6 +230,7 @@ export function ColorPicker({
   value,
   onChange,
   onSave,
+  disabled,
   hideAlphaPicker,
   triggerClassName
 }: ColorPickerProps) {
@@ -248,8 +250,10 @@ export function ColorPicker({
   return (
     <Popover>
       <PopoverTrigger
+        disabled={disabled}
         render={
           <Button
+            disabled={disabled}
             variant="outline"
             className={cn('flex items-center gap-2 h-9 px-3', triggerClassName)}
           >

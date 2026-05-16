@@ -168,7 +168,13 @@
 .react-colorful__alpha .react-colorful__last-control {
   display:none;
 }
-
+.editing-area-container {
+    flex: 1;
+    background: var(--background);
+    background-image: radial-gradient(oklch(0.88 0.014 72 / 0.6) 1px, transparent 1px);
+    background-size: 20px 20px;
+    overflow: hidden;
+}
 body {
   font-family: Inter, sans-serif;
 }

@@ -4,6 +4,7 @@ import { ColorPicker } from '../ui/color-picker'
 import { Tooltip, TooltipTrigger } from '../ui/tooltip'
 import { TooltipContent } from '../ui/tooltop'
 import { Label } from '../ui/label'
+import { ColorCircle } from './color-circle'
 
 export function BorderControl() {
   const imageBorderRadius = useEditorStore((state) => state.imageBorderRadius)
@@ -14,17 +15,20 @@ export function BorderControl() {
   const borderColor = useEditorStore((state) => state.borderColor)
   const borderWidth = useEditorStore((state) => state.borderWidth)
   const setBorderWidth = useEditorStore((state) => state.setBorderWidth)
+  const borderEnabled = useEditorStore((state) => state.borderEnabled)
+
+  if (!borderEnabled) return null
 
   return (
     <div className="border rounded p-2 bg-card">
       <div className="flex flex-wrap mb-2 gap-2">
         {savedBorderColors.map((color) => (
           <Tooltip key={color.hex + color.alpha}>
-            <TooltipTrigger
-              style={{ backgroundColor: color.hex, opacity: color.alpha }}
-              className="h-8 w-8 rounded-full"
-              onClick={() => setBorderColor(color)}
-            >
+            <TooltipTrigger onClick={() => setBorderColor(color)}>
+              <ColorCircle
+                color={color}
+                isActive={color.hex === borderColor.hex && color.alpha === borderColor.alpha}
+              />
               {/* <button></button> */}
             </TooltipTrigger>
             <TooltipContent>

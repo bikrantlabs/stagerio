@@ -42,7 +42,7 @@ export function useImageLayout(
 
     const maxW = container.width - PADDING * 2
     const maxH = container.height - PADDING * 2
-    const scale = Math.min(1, maxW / image.width, maxH / image.height)
+    const scale = Math.min(1, maxW / image.width, maxH / image.height) * 0.8
 
     const imageWidth = image.width * scale
     const imageHeight = image.height * scale

@@ -9,13 +9,20 @@ export const api = {
 
   getAllFolders: () => ipcRenderer.invoke('folder:get_all_folders'),
   getAllFoldersWithImages: () => ipcRenderer.invoke('folder:get_all_folders_with_images'),
+
   getImagesForFolder: (folderId: number) =>
     ipcRenderer.invoke('folder:get_images_for_folder', folderId),
+
   getImageMetadata: (folderId: number) =>
     ipcRenderer.invoke('gallery:get_image_metadata', folderId),
+
+  getPresets: () => ipcRenderer.invoke('editor:get_presets'),
+
   getImage: (imageId: number) => ipcRenderer.invoke('gallery:get_image', imageId),
+
   ensureThumbnails: (imageIds: number[]) =>
     ipcRenderer.invoke('gallery:ensure_thumbnails', imageIds),
+
   onGalleryMetadataImported: (callback: (payload: GalleryMetadataImportedPayload) => void) => {
     const listener = (_: Electron.IpcRendererEvent, payload: GalleryMetadataImportedPayload) => {
       callback(payload)

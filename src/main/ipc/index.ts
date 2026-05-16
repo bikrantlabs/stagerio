@@ -1,4 +1,5 @@
 import { registerDbIpc } from './db.ipc'
+import { registerEditorIpc } from './editor.ipc'
 import { registerFolderIpc } from './folder.ipc'
 import { registerGalleryIpc } from './gallery.ipc'
 import { protocol } from 'electron'
@@ -9,6 +10,7 @@ export default function registerIpcHandlers() {
   registerFolderIpc()
   registerGalleryIpc()
   registerDbIpc()
+  registerEditorIpc()
 }
 
 export function registerImageProtocol() {

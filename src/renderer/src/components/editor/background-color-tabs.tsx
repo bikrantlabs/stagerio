@@ -2,8 +2,12 @@ import { useEditorStore } from '@renderer/store/editor/editor.store'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip'
 import { ColorPicker } from '../ui/color-picker'
+import { ColorCircle } from './color-circle'
 
 export function BackgroundColorTabs() {
+  const backgroundEnabled = useEditorStore((state) => state.backgroundEnabled)
+
+  if (!backgroundEnabled) return null
   return (
     <Tabs defaultValue="solid" className="w-full">
       <TabsList className={'w-full mb-2'}>
@@ -31,11 +35,14 @@ function SolidBackgroundColor() {
       <div className="flex flex-wrap mb-2 gap-2">
         {savedBackgroundSwatches.map((color) => (
           <Tooltip key={color.hex + color.alpha}>
-            <TooltipTrigger
-              style={{ backgroundColor: color.hex, opacity: color.alpha }}
-              className="h-8 w-8 rounded-full"
-              onClick={() => setActiveBackgroundSwatch(color)}
-            >
+            <TooltipTrigger onClick={() => setActiveBackgroundSwatch(color)}>
+              <ColorCircle
+                color={color}
+                isActive={
+                  color.hex === activeBackgroundSwatch.hex &&
+                  color.alpha === activeBackgroundSwatch.alpha
+                }
+              />
               {/* <button></button> */}
             </TooltipTrigger>
             <TooltipContent>

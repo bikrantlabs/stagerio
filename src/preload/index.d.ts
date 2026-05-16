@@ -7,6 +7,7 @@ import {
 import { FolderData, HandleSelectedFolderDto } from '@shared/types/dto/folder.types'
 import { FolderWithImage, ImageWithThumbnail } from '@shared/types/entities'
 import { Result } from '@shared/types/result.types'
+import { Preset } from '@shared/types/editor-effects'
 declare global {
   interface Window {
     electron: ElectronAPI
@@ -16,6 +17,8 @@ declare global {
       getAllFolders: () => Promise<Result<FolderData[]>>
 
       getImagesForFolder: (folderId: number) => Promise<Result<ImageWithThumbnail[]>>
+
+      getPresets: () => Promise<Result<Preset[]>> // Replace 'any' with the actual type of presets when defined
 
       getAllFoldersWithImages: () => Promise<Result<FolderWithImage[]>>
       getImageMetadata: (folderId: number) => Promise<Result<ImageMetadata[]>>
