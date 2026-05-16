@@ -98,12 +98,8 @@
           "name": "effect_presets_solidBackgroundId_solid_backgrounds_id_fk",
           "tableFrom": "effect_presets",
           "tableTo": "solid_backgrounds",
-          "columnsFrom": [
-            "solidBackgroundId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["solidBackgroundId"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -111,12 +107,8 @@
           "name": "effect_presets_borderId_borders_id_fk",
           "tableFrom": "effect_presets",
           "tableTo": "borders",
-          "columnsFrom": [
-            "borderId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["borderId"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -124,12 +116,8 @@
           "name": "effect_presets_shadowId_shadows_id_fk",
           "tableFrom": "effect_presets",
           "tableTo": "shadows",
-          "columnsFrom": [
-            "shadowId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["shadowId"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -211,9 +199,7 @@
       "indexes": {
         "images_path_unique": {
           "name": "images_path_unique",
-          "columns": [
-            "path"
-          ],
+          "columns": ["path"],
           "isUnique": true
         }
       },
@@ -222,12 +208,8 @@
           "name": "images_folderId_watchedFolders_id_fk",
           "tableFrom": "images",
           "tableTo": "watchedFolders",
-          "columnsFrom": [
-            "folderId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["folderId"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -397,9 +379,7 @@
       "indexes": {
         "thumbnails_imageId_unique": {
           "name": "thumbnails_imageId_unique",
-          "columns": [
-            "imageId"
-          ],
+          "columns": ["imageId"],
           "isUnique": true
         }
       },
@@ -408,12 +388,8 @@
           "name": "thumbnails_imageId_images_id_fk",
           "tableFrom": "thumbnails",
           "tableTo": "images",
-          "columnsFrom": [
-            "imageId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["imageId"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -450,9 +426,7 @@
       "indexes": {
         "watchedFolders_folderPath_unique": {
           "name": "watchedFolders_folderPath_unique",
-          "columns": [
-            "folderPath"
-          ],
+          "columns": ["folderPath"],
           "isUnique": true
         }
       },
