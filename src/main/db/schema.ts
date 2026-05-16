@@ -11,7 +11,7 @@ export const images = sqliteTable('images', {
   id: int().primaryKey({ autoIncrement: true }),
   folderId: int()
     .references(() => watchedFolders.id)
-    .notNull(), // relation to watchedFolders
+    .notNull(),
 
   name: text().notNull(),
   path: text().notNull().unique(),
@@ -36,26 +36,14 @@ export const thumbnails = sqliteTable('thumbnails', {
   data: blob('data', { mode: 'buffer' }).notNull()
 })
 
-export const effectPresets = sqliteTable('effect_presets', {
-  id: int().primaryKey({ autoIncrement: true }),
-  name: text().notNull()
-})
-
 export const solidBackgrounds = sqliteTable('solid_backgrounds', {
   id: int().primaryKey({ autoIncrement: true }),
-  presetId: int()
-    .references(() => effectPresets.id)
-    .notNull(),
   color: text().notNull(),
   alpha: int().notNull().default(1)
 })
 
 export const borders = sqliteTable('borders', {
   id: int().primaryKey({ autoIncrement: true }),
-  presetId: int()
-    .references(() => effectPresets.id)
-    .notNull(),
-
   color: text().notNull().default('#000000'),
   radius: int().notNull().default(8),
   width: int().notNull().default(1)
@@ -63,9 +51,6 @@ export const borders = sqliteTable('borders', {
 
 export const shadows = sqliteTable('shadows', {
   id: int().primaryKey({ autoIncrement: true }),
-  presetId: int()
-    .references(() => effectPresets.id)
-    .notNull(),
   name: text().notNull(),
   color: text().notNull(),
   alpha: int().notNull().default(1),
@@ -74,7 +59,21 @@ export const shadows = sqliteTable('shadows', {
   blur: int().notNull().default(10)
 })
 
-// SEED meta to track if the seed has been run before
+export const effectPresets = sqliteTable('effect_presets', {
+  id: int().primaryKey({ autoIncrement: true }),
+  name: text().notNull(),
+  solidBackgroundId: int()
+    .references(() => solidBackgrounds.id)
+    .notNull(),
+  borderId: int()
+    .references(() => borders.id)
+    .notNull(),
+  shadowId: int()
+    .references(() => shadows.id)
+    .notNull(),
+  padding: int().notNull().default(32)
+})
+
 export const seedMeta = sqliteTable('seed_meta', {
   key: text().primaryKey(),
   value: text().notNull()

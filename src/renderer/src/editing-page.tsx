@@ -3,27 +3,35 @@ import { ImageView } from './components/image-view'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from './components/ui/sidebar/sidebar'
 import { EditorSidebar } from './components/editor/sidebar'
 import { useEffect } from 'react'
+import { useEditorStore } from './store/editor/editor.store'
+import { editorService } from './services/editor.service'
 
 export default function EditingPage() {
-  // Extract the imageId from the URL using useParams
   const { imageId } = useParams<{ imageId: string }>()
-
   const toNumber = Number(imageId)
+  const loadPresets = useEditorStore((state) => state.loadPresets)
+  const selectPreset = useEditorStore((state) => state.selectPreset)
+  const loadLibraryData = useEditorStore((state) => state.loadLibraryData)
 
   useEffect(() => {
-    // Load up presets and colors
-    async function loadPresets() {
-      const response = await window.api.getPresets()
+    async function initEditor() {
+      const [presetsRes, bgsRes, bordersRes, shadowsRes] = await editorService.getEditorEffects()
 
-      if (response.ok) {
-        console.log('Presets loaded:', response.data)
-        // You can store these presets in a global state or context if needed
+      if (bgsRes.ok && bordersRes.ok && shadowsRes.ok) {
+        loadLibraryData(bgsRes.data, bordersRes.data, shadowsRes.data)
+      }
+
+      if (presetsRes.ok) {
+        loadPresets(presetsRes.data)
+        if (presetsRes.data.length > 0) {
+          selectPreset(presetsRes.data[0].id)
+        }
       } else {
-        console.error('Failed to load presets:', response.error)
+        console.error('Failed to load presets:', presetsRes.error)
       }
     }
-    loadPresets()
-  }, [])
+    initEditor()
+  }, [loadPresets, selectPreset, loadLibraryData])
 
   if (!imageId || isNaN(toNumber)) {
     return <div>RENDER NOT FOUND PAGE</div>

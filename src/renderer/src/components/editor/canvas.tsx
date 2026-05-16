@@ -41,16 +41,16 @@ export function Canvas() {
               y={offsetY - PADDING}
               width={imageWidth + PADDING * 2}
               height={imageHeight + PADDING * 2}
-              fill={activeBackgroundSwatch.hex}
+              fill={activeBackgroundSwatch.color}
               opacity={activeBackgroundSwatch.alpha}
               visible={backgroundEnabled}
             />
             <Image
               cornerRadius={borderRadius}
-              shadowColor={shadow.color.hex}
+              shadowColor={shadow.color}
               shadowBlur={shadow.blur}
-              shadowOffset={{ x: shadow.x, y: shadow.y }}
-              shadowOpacity={shadow.color.alpha}
+              shadowOffset={{ x: shadow.offsetX, y: shadow.offsetY }}
+              shadowOpacity={shadow.alpha}
               stroke={borderColor.hex}
               shadowEnabled={shadowEnabled}
               strokeWidth={borderEnabled ? borderWidth : 0}

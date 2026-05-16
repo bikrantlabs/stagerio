@@ -7,14 +7,14 @@ import { Button } from './button'
 import { Input } from './input'
 import { PaletteIcon } from '@phosphor-icons/react'
 import { cn } from '@renderer/utils'
-import { SOLID_COLOR } from '@renderer/store/editor/types'
+import type { Color } from '@shared/types/editor-effects'
 
 export interface ColorPickerProps {
   /** Controlled color value (HEX format + alpha). Omit for uncontrolled usage. */
-  value?: SOLID_COLOR
+  value?: Color
   /** Called whenever the color changes. */
-  onChange?: (color: SOLID_COLOR) => void
-  onSave?: (color: SOLID_COLOR) => void
+  onChange?: (color: Color) => void
+  onSave?: (color: Color) => void
   disabled?: boolean
   /** Extra Tailwind classes forwarded to the trigger button. */
   triggerClassName?: string
@@ -110,9 +110,9 @@ function AlphaSlider({ hex, alpha, onChange }: AlphaSliderProps) {
 }
 
 interface ColorPickerPanelProps {
-  color: SOLID_COLOR
-  onChange: (color: SOLID_COLOR) => void
-  onSave?: (color: SOLID_COLOR) => void
+  color: Color
+  onChange: (color: Color) => void
+  onSave?: (color: Color) => void
   hideAlphaPicker?: boolean
 }
 
@@ -234,14 +234,12 @@ export function ColorPicker({
   hideAlphaPicker,
   triggerClassName
 }: ColorPickerProps) {
-  const [internalColor, setInternalColor] = useState<SOLID_COLOR>(
-    value ?? { hex: '#7B56D9', alpha: 1 }
-  )
+  const [internalColor, setInternalColor] = useState<Color>(value ?? { hex: '#7B56D9', alpha: 1 })
 
   const color = value ?? internalColor
   const normalizedHex = normalizeHex(color.hex)
 
-  function handleChange(newColor: SOLID_COLOR) {
+  function handleChange(newColor: Color) {
     const normalized = { hex: normalizeHex(newColor.hex), alpha: newColor.alpha }
     setInternalColor(normalized)
     onChange?.(normalized)

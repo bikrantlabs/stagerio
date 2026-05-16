@@ -1,6 +1,6 @@
 import { getDb } from '@/db/db'
-import { borders, effectPresets, shadows, solidBackgrounds } from '@/db/schema'
-import { Preset } from '@shared/types/editor-effects'
+import { effectPresets, solidBackgrounds, borders, shadows } from '@/db/schema'
+import { Preset, SolidBackground, Border, Shadow } from '@shared/types/editor-effects'
 import { eq } from 'drizzle-orm'
 
 export const editorRepo = {
@@ -9,58 +9,32 @@ export const editorRepo = {
     const rows = await db
       .select()
       .from(effectPresets)
-      .leftJoin(solidBackgrounds, eq(effectPresets.id, solidBackgrounds.presetId))
-      .leftJoin(shadows, eq(effectPresets.id, shadows.presetId))
-      .leftJoin(borders, eq(effectPresets.id, borders.presetId))
+      .innerJoin(solidBackgrounds, eq(effectPresets.solidBackgroundId, solidBackgrounds.id))
+      .innerJoin(borders, eq(effectPresets.borderId, borders.id))
+      .innerJoin(shadows, eq(effectPresets.shadowId, shadows.id))
 
-    const presetMap = new Map<number, Preset>()
+    return rows.map((row) => ({
+      id: row.effect_presets.id,
+      name: row.effect_presets.name,
+      solidBackground: row.solid_backgrounds,
+      border: row.borders,
+      shadow: row.shadows,
+      padding: row.effect_presets.padding
+    }))
+  },
 
-    for (const row of rows) {
-      const {
-        effect_presets: preset,
-        solid_backgrounds: bg,
-        shadows: shadow,
-        borders: border
-      } = row
+  async getSolidBackgrounds(): Promise<SolidBackground[]> {
+    const db = getDb()
+    return await db.select().from(solidBackgrounds)
+  },
 
-      if (!presetMap.has(preset.id)) {
-        presetMap.set(preset.id, {
-          id: preset.id,
-          name: preset.name,
-          solidBackgrounds: [],
-          shadows: [],
-          borders: []
-        })
-      }
+  async getBorders(): Promise<Border[]> {
+    const db = getDb()
+    return await db.select().from(borders)
+  },
 
-      const entry = presetMap.get(preset.id)!
-
-      if (bg && !entry.solidBackgrounds.some((b) => b.id === bg.id)) {
-        entry.solidBackgrounds.push({ id: bg.id, color: bg.color, alpha: bg.alpha })
-      }
-
-      if (shadow && !entry.shadows.some((s) => s.id === shadow.id)) {
-        entry.shadows.push({
-          id: shadow.id,
-          name: shadow.name,
-          color: shadow.color,
-          alpha: shadow.alpha,
-          offsetX: shadow.offsetX,
-          offsetY: shadow.offsetY,
-          blur: shadow.blur
-        })
-      }
-
-      if (border && !entry.borders.some((b) => b.id === border.id)) {
-        entry.borders.push({
-          id: border.id,
-          color: border.color,
-          radius: border.radius,
-          width: border.width
-        })
-      }
-    }
-
-    return Array.from(presetMap.values())
+  async getShadows(): Promise<Shadow[]> {
+    const db = getDb()
+    return await db.select().from(shadows)
   }
 }

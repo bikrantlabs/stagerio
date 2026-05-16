@@ -1,6 +1,11 @@
 export const editorService = {
-  async getPresets() {
-    return await window.api.getPresets()
+  getEditorEffects() {
+    return Promise.all([
+      window.api.getPresets(),
+      window.api.getSolidBackgrounds(),
+      window.api.getBorders(),
+      window.api.getShadows()
+    ])
     //return await windowapi.
   }
 }

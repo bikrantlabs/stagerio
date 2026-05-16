@@ -1,12 +1,13 @@
 import { StateCreator } from 'zustand'
-import { DEFAULT_PADDING } from './types'
+import { PaddingSliceState } from './types'
 
-export type PaddingSlice = {
-  padding: number
+export const DEFAULT_PADDING = 32
+
+export type PaddingSlice = PaddingSliceState & {
   setPadding: (padding: number) => void
 }
 
-export const createPaddingSlice: StateCreator<PaddingSlice, [], [], PaddingSlice> = (set) => ({
+export const createPaddingSlice: StateCreator<PaddingSliceState, [], [], PaddingSlice> = (set) => ({
   padding: DEFAULT_PADDING,
 
   setPadding: (padding) => set({ padding })

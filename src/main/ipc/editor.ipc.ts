@@ -5,15 +5,36 @@ export function registerEditorIpc() {
   ipcMain.handle('editor:get_presets', async () => {
     try {
       const data = await editorService.getPresets()
-      return {
-        ok: true,
-        data
-      }
+      return { ok: true, data }
     } catch (e) {
-      return {
-        ok: false,
-        error: toApiError(e)
-      }
+      return { ok: false, error: toApiError(e) }
+    }
+  })
+
+  ipcMain.handle('editor:get_solid_backgrounds', async () => {
+    try {
+      const data = await editorService.getSolidBackgrounds()
+      return { ok: true, data }
+    } catch (e) {
+      return { ok: false, error: toApiError(e) }
+    }
+  })
+
+  ipcMain.handle('editor:get_borders', async () => {
+    try {
+      const data = await editorService.getBorders()
+      return { ok: true, data }
+    } catch (e) {
+      return { ok: false, error: toApiError(e) }
+    }
+  })
+
+  ipcMain.handle('editor:get_shadows', async () => {
+    try {
+      const data = await editorService.getShadows()
+      return { ok: true, data }
+    } catch (e) {
+      return { ok: false, error: toApiError(e) }
     }
   })
 }

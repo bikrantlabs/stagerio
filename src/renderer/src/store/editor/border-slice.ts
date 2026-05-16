@@ -1,36 +1,21 @@
 import { StateCreator } from 'zustand'
-import {
-  DEFAULT_BORDER_WIDTH,
-  DEFAULT_IMAGE_BORDER_RADIUS,
-  SAVED_BACKGROUND,
-  SOLID_COLOR
-} from './types'
+import type { Color, BorderSliceState } from './types'
 
-export type BorderSlice = {
-  imageBorderRadius: number
-  borderEnabled: boolean
-  borderColor: SOLID_COLOR
-  savedBorderColors: SOLID_COLOR[]
-  borderWidth: number
-
+export type BorderSlice = BorderSliceState & {
   setImageBorderRadius: (radius: number) => void
   setBorderEnabled: (enabled: boolean) => void
-  setBorderColor: (color: SOLID_COLOR) => void
-  setSavedBorderColors: (colors: SOLID_COLOR[]) => void
-  addBorderColor: (color: SOLID_COLOR) => void
+  setBorderColor: (color: Color) => void
+  setSavedBorderColors: (colors: Color[]) => void
+  addBorderColor: (color: Color) => void
   setBorderWidth: (width: number) => void
 }
 
-function isSameColor(a: SOLID_COLOR, b: SOLID_COLOR): boolean {
-  return a.hex.toLowerCase() === b.hex.toLowerCase() && a.alpha === b.alpha
-}
-
-export const createBorderSlice: StateCreator<BorderSlice, [], [], BorderSlice> = (set) => ({
-  imageBorderRadius: DEFAULT_IMAGE_BORDER_RADIUS,
+export const createBorderSlice: StateCreator<BorderSliceState, [], [], BorderSlice> = (set) => ({
+  imageBorderRadius: 8,
   borderEnabled: true,
-  borderColor: { alpha: 1, hex: '#000000' },
-  savedBorderColors: SAVED_BACKGROUND,
-  borderWidth: DEFAULT_BORDER_WIDTH,
+  borderColor: { hex: '#000000', alpha: 1 },
+  savedBorderColors: [{ hex: '#000000', alpha: 1 }],
+  borderWidth: 1,
 
   setImageBorderRadius: (radius) => set({ imageBorderRadius: radius }),
 
@@ -42,7 +27,9 @@ export const createBorderSlice: StateCreator<BorderSlice, [], [], BorderSlice> =
 
   addBorderColor: (color) =>
     set((state) => {
-      const exists = state.savedBorderColors.some((c) => isSameColor(c, color))
+      const exists = state.savedBorderColors.some(
+        (c) => c.hex.toLowerCase() === color.hex.toLowerCase() && c.alpha === color.alpha
+      )
       if (exists) return {}
       return { savedBorderColors: [...state.savedBorderColors, color] }
     }),

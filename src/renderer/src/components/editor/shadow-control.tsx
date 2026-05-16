@@ -16,8 +16,6 @@ export function ShadowControl() {
   const shadow = useEditorStore((state) => state.shadow)
   const shadowEnabled = useEditorStore((state) => state.shadowEnabled)
 
-  //   const offsetX = useEditorStore(state=>state.sha)
-
   if (!shadowEnabled) return null
 
   return (
@@ -33,11 +31,11 @@ export function ShadowControl() {
           <Tooltip key={color.hex + color.alpha} disabled={!shadowEnabled}>
             <TooltipTrigger
               disabled={!shadowEnabled}
-              onClick={() => setShadow({ ...shadow, color })}
+              onClick={() => setShadow({ ...shadow, color: color.hex, alpha: color.alpha })}
             >
               <ColorCircle
                 color={color}
-                isActive={color.hex === shadow.color.hex && color.alpha === shadow.color.alpha}
+                isActive={color.hex === shadow.color && color.alpha === shadow.alpha}
               />
             </TooltipTrigger>
             <TooltipContent>
@@ -55,9 +53,9 @@ export function ShadowControl() {
               id="x-offset"
               min={0}
               className=""
-              value={shadow.x}
+              value={shadow.offsetX}
               type="number"
-              onChange={(e) => setShadow({ ...shadow, x: Number(e.target.value) })}
+              onChange={(e) => setShadow({ ...shadow, offsetX: Number(e.target.value) })}
             />
           </div>
           <div className="space-y-2">
@@ -67,9 +65,9 @@ export function ShadowControl() {
               id="y-offset"
               min={0}
               className=""
-              value={shadow.y}
+              value={shadow.offsetY}
               type="number"
-              onChange={(e) => setShadow({ ...shadow, y: Number(e.target.value) })}
+              onChange={(e) => setShadow({ ...shadow, offsetY: Number(e.target.value) })}
             />
           </div>
         </div>
@@ -88,8 +86,8 @@ export function ShadowControl() {
         <ColorPicker
           disabled={!shadowEnabled}
           triggerClassName="flex w-full flex-1"
-          value={shadow.color}
-          onChange={(swatch) => setShadow({ ...shadow, color: swatch })}
+          value={{ hex: shadow.color, alpha: shadow.alpha }}
+          onChange={(swatch) => setShadow({ ...shadow, color: swatch.hex, alpha: swatch.alpha })}
           onSave={(color) => addShadowColor(color)}
         />
       </div>

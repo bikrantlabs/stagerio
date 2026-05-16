@@ -1,29 +1,26 @@
 import { StateCreator } from 'zustand'
-import { SAVED_BACKGROUND, SOLID_COLOR } from './types'
+import type { SolidBackground, BackgroundSliceState } from './types'
 
-export type BackgroundSlice = {
-  backgroundEnabled: boolean
-  backgroundType: 'solid' | 'image' | 'gradient'
-  savedBackgroundSwatches: SOLID_COLOR[]
-  activeBackgroundSwatch: SOLID_COLOR
+export const DEFAULT_SOLID_BACKGROUND: SolidBackground = { color: '#000000', alpha: 1 }
 
+export type BackgroundSlice = BackgroundSliceState & {
   setEnableBackground: (enable: boolean) => void
   setBackgroundType: (type: 'solid' | 'image' | 'gradient') => void
-  setSavedBackgroundSwatches: (swatches: SOLID_COLOR[]) => void
-  setActiveBackgroundSwatch: (swatch: SOLID_COLOR) => void
-  addBackgroundSwatch: (swatch: SOLID_COLOR) => void
+  setSavedBackgroundSwatches: (swatches: SolidBackground[]) => void
+  setActiveBackgroundSwatch: (swatch: SolidBackground) => void
+  addBackgroundSwatch: (swatch: SolidBackground) => void
 }
 
-function isSameColor(a: SOLID_COLOR, b: SOLID_COLOR): boolean {
-  return a.hex.toLowerCase() === b.hex.toLowerCase() && a.alpha === b.alpha
+function isSameBackground(a: SolidBackground, b: SolidBackground): boolean {
+  return a.color.toLowerCase() === b.color.toLowerCase() && a.alpha === b.alpha
 }
 
-export const createBackgroundSlice: StateCreator<BackgroundSlice, [], [], BackgroundSlice> = (
+export const createBackgroundSlice: StateCreator<BackgroundSliceState, [], [], BackgroundSlice> = (
   set
 ) => ({
   backgroundType: 'solid',
-  savedBackgroundSwatches: SAVED_BACKGROUND,
-  activeBackgroundSwatch: SAVED_BACKGROUND[0],
+  savedBackgroundSwatches: [DEFAULT_SOLID_BACKGROUND],
+  activeBackgroundSwatch: DEFAULT_SOLID_BACKGROUND,
   backgroundEnabled: true,
 
   setBackgroundType: (type) => set({ backgroundType: type }),
@@ -35,7 +32,7 @@ export const createBackgroundSlice: StateCreator<BackgroundSlice, [], [], Backgr
 
   addBackgroundSwatch: (swatch) =>
     set((state) => {
-      const exists = state.savedBackgroundSwatches.some((s) => isSameColor(s, swatch))
+      const exists = state.savedBackgroundSwatches.some((s) => isSameBackground(s, swatch))
       if (exists) return {}
       return { savedBackgroundSwatches: [...state.savedBackgroundSwatches, swatch] }
     })

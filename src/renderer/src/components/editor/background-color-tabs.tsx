@@ -33,29 +33,28 @@ function SolidBackgroundColor() {
   return (
     <div className="border rounded p-2 bg-card">
       <div className="flex flex-wrap mb-2 gap-2">
-        {savedBackgroundSwatches.map((color) => (
-          <Tooltip key={color.hex + color.alpha}>
-            <TooltipTrigger onClick={() => setActiveBackgroundSwatch(color)}>
+        {savedBackgroundSwatches.map((swatch) => (
+          <Tooltip key={swatch.color + swatch.alpha}>
+            <TooltipTrigger onClick={() => setActiveBackgroundSwatch(swatch)}>
               <ColorCircle
-                color={color}
+                color={{ hex: swatch.color, alpha: swatch.alpha }}
                 isActive={
-                  color.hex === activeBackgroundSwatch.hex &&
-                  color.alpha === activeBackgroundSwatch.alpha
+                  swatch.color === activeBackgroundSwatch.color &&
+                  swatch.alpha === activeBackgroundSwatch.alpha
                 }
               />
-              {/* <button></button> */}
             </TooltipTrigger>
             <TooltipContent>
-              <p>{`${color.hex} - ${Math.round(color.alpha * 100)}%`}</p>
+              <p>{`${swatch.color} - ${Math.round(swatch.alpha * 100)}%`}</p>
             </TooltipContent>
           </Tooltip>
         ))}
       </div>
       <ColorPicker
         triggerClassName="w-full"
-        value={activeBackgroundSwatch}
-        onChange={(swatch) => setActiveBackgroundSwatch(swatch)}
-        onSave={(color) => addBackgroundSwatch(color)}
+        value={{ hex: activeBackgroundSwatch.color, alpha: activeBackgroundSwatch.alpha }}
+        onChange={(color) => setActiveBackgroundSwatch({ color: color.hex, alpha: color.alpha })}
+        onSave={(color) => addBackgroundSwatch({ color: color.hex, alpha: color.alpha })}
       />
     </div>
   )

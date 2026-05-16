@@ -1,12 +1,11 @@
 import { StateCreator } from 'zustand'
-import { Image } from './types'
+import { Image, ImageSliceState } from './types'
 
-export type ImageSlice = {
-  activeEditingImage: Image | null
+export type ImageSlice = ImageSliceState & {
   setActiveEditingImage: (image: Image) => void
 }
 
-export const createImageSlice: StateCreator<ImageSlice, [], [], ImageSlice> = (set) => ({
+export const createImageSlice: StateCreator<ImageSliceState, [], [], ImageSlice> = (set) => ({
   activeEditingImage: null,
 
   setActiveEditingImage: (image) => set({ activeEditingImage: image })

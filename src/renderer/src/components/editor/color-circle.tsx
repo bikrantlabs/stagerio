@@ -1,7 +1,7 @@
-import { SOLID_COLOR } from '@renderer/store/editor/types'
+import type { Color } from '@shared/types/editor-effects'
 import { cn } from '@renderer/utils'
 
-export const ColorCircle = ({ color, isActive }: { color: SOLID_COLOR; isActive: boolean }) => {
+export const ColorCircle = ({ color, isActive }: { color: Color; isActive: boolean }) => {
   return (
     <span
       className={cn(

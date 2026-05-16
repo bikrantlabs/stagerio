@@ -1,14 +1,7 @@
 import { eq } from 'drizzle-orm'
 import { getDb } from './db'
-
-import { borders, effectPresets, seedMeta, shadows, solidBackgrounds } from './schema'
-import {
-  DEFAULT_PRESET_NAME,
-  PALETTE_BACKGROUNDS,
-  PALETTE_BORDERS,
-  PALETTE_SHADOWS
-} from './defaults'
-// seed.ts
+import { seedMeta, solidBackgrounds, borders, shadows } from './schema'
+import { DEFAULT_SOLID_BACKGROUNDS, DEFAULT_BORDERS, DEFAULT_SHADOWS } from './defaults'
 
 export async function seed() {
   const db = getDb()
@@ -19,19 +12,9 @@ export async function seed() {
     return
   }
 
-  // Let the DB assign the ID
-  const [preset] = await db
-    .insert(effectPresets)
-    .values({ name: DEFAULT_PRESET_NAME })
-    .returning({ id: effectPresets.id })
-
-  const presetId = preset.id
-
-  await db.insert(solidBackgrounds).values(PALETTE_BACKGROUNDS.map((bg) => ({ ...bg, presetId })))
-
-  await db.insert(shadows).values(PALETTE_SHADOWS.map((s) => ({ ...s, presetId })))
-
-  await db.insert(borders).values(PALETTE_BORDERS.map((b) => ({ ...b, presetId })))
+  await db.insert(solidBackgrounds).values(DEFAULT_SOLID_BACKGROUNDS)
+  await db.insert(borders).values(DEFAULT_BORDERS)
+  await db.insert(shadows).values(DEFAULT_SHADOWS)
 
   await db.insert(seedMeta).values({ key: 'seeded', value: 'true' })
   console.log('[DB] Seed complete')

@@ -29,7 +29,6 @@ export function BorderControl() {
                 color={color}
                 isActive={color.hex === borderColor.hex && color.alpha === borderColor.alpha}
               />
-              {/* <button></button> */}
             </TooltipTrigger>
             <TooltipContent>
               <p>{`${color.hex} - ${Math.round(color.alpha * 100)}%`}</p>

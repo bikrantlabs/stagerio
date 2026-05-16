@@ -18,6 +18,12 @@ export const api = {
 
   getPresets: () => ipcRenderer.invoke('editor:get_presets'),
 
+  getSolidBackgrounds: () => ipcRenderer.invoke('editor:get_solid_backgrounds'),
+
+  getBorders: () => ipcRenderer.invoke('editor:get_borders'),
+
+  getShadows: () => ipcRenderer.invoke('editor:get_shadows'),
+
   getImage: (imageId: number) => ipcRenderer.invoke('gallery:get_image', imageId),
 
   ensureThumbnails: (imageIds: number[]) =>

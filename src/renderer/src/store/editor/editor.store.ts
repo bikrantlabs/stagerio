@@ -6,12 +6,18 @@ import { createBackgroundSlice, BackgroundSlice } from './background-slice'
 import { createBorderSlice, BorderSlice } from './border-slice'
 import { createPaddingSlice, PaddingSlice } from './padding-slice'
 import { createShadowSlice, ShadowSlice } from './shadow-slice'
+import { createPresetSlice, PresetSlice } from './preset-slice'
 
 // The full store type — re-exported so consumers can use it where needed
-export type EditorState = ImageSlice & BackgroundSlice & BorderSlice & PaddingSlice & ShadowSlice
+export type EditorState = ImageSlice &
+  BackgroundSlice &
+  BorderSlice &
+  PaddingSlice &
+  ShadowSlice &
+  PresetSlice
 
 // Re-export slice types for convenience
-export type { ImageSlice, BackgroundSlice, BorderSlice, PaddingSlice, ShadowSlice }
+export type { ImageSlice, BackgroundSlice, BorderSlice, PaddingSlice, ShadowSlice, PresetSlice }
 
 export const useEditorStore = create<EditorState>()(
   subscribeWithSelector((...a) => ({
@@ -19,6 +25,7 @@ export const useEditorStore = create<EditorState>()(
     ...createBackgroundSlice(...a),
     ...createBorderSlice(...a),
     ...createPaddingSlice(...a),
-    ...createShadowSlice(...a)
+    ...createShadowSlice(...a),
+    ...createPresetSlice(...a)
   }))
 )
