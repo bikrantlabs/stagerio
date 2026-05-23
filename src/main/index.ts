@@ -1,9 +1,9 @@
 import { registerEventHandlers } from '@backend/events'
 import { electronApp, is, optimizer } from '@electron-toolkit/utils'
-import { app, BrowserWindow, ipcMain, shell } from 'electron'
+import { app, BrowserWindow, ipcMain, protocol, shell } from 'electron'
 import { join } from 'path'
 import icon from '../../resources/icon.png?asset'
-import { runMigrations } from './db/db'
+import { runMigrations } from './db/migration'
 import registerIpcHandlers, { registerImageProtocol } from './ipc'
 function createWindow(): void {
   // Create the browser window.
@@ -37,6 +37,17 @@ function createWindow(): void {
   }
 }
 
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: 'app-image',
+    privileges: {
+      secure: true, // treated as HTTPS-level secure
+      supportFetchAPI: true, // allows fetch() from renderer
+      corsEnabled: true, // removes CORS block
+      stream: true // needed for large files
+    }
+  }
+])
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.

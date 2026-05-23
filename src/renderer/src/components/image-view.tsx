@@ -1,10 +1,13 @@
 import { getImage } from '@renderer/services/gallery.service'
 import { useGalleryStore } from '@renderer/store'
 import { useEditorStore } from '@renderer/store/editor/editor.store'
-import { useEffect, useState } from 'react'
-import { Canvas } from './editor/canvas'
+import { forwardRef, useEffect, useState } from 'react'
+import { Canvas, type CanvasHandle } from './editor/canvas'
 
-export function ImageView({ imageId }: { imageId: number }) {
+export const ImageView = forwardRef<CanvasHandle, { imageId: number }>(function ImageView(
+  { imageId },
+  ref
+) {
   const cachedImage = useGalleryStore((state) => state.images.find((image) => image.id === imageId))
   const activeEditingImage = useEditorStore((state) => state.activeEditingImage)
   const setActiveEditingImage = useEditorStore((state) => state.setActiveEditingImage)
@@ -54,9 +57,9 @@ export function ImageView({ imageId }: { imageId: number }) {
 
       {activeEditingImage && (
         <div className="relative flex flex-1 min-h-0 min-w-0 rounded-md p-4">
-          <Canvas />
+          <Canvas ref={ref} />
         </div>
       )}
     </div>
   )
-}
+})

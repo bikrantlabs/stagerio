@@ -1,7 +1,5 @@
 import { useEffect } from 'react'
 
-import { Button } from './components/ui/button'
-
 import {
   SidebarInset,
   SidebarProvider,
@@ -11,9 +9,7 @@ import {
 import { AppSidebar } from './components/app-sidebar'
 
 import { ImageGrid } from './components/image-grid'
-import { resetDb } from './services/db.service'
 import { getAllFolders } from './services/folder.service'
-import { clearThumbnailCache } from './services/thumbnail-cache'
 import { useGalleryStore } from './store'
 import { useFolderStore } from './store/folder.store'
 
@@ -32,12 +28,12 @@ function App(): React.JSX.Element {
     fetchAllFolders()
   }, [setFolders])
 
-  const handleResetDb = async () => {
-    await resetDb()
-    clearThumbnailCache()
-    setFolders([])
-    setImages([])
-  }
+  // const handleResetDb = async () => {
+  //   await resetDb()
+  //   clearThumbnailCache()
+  //   setFolders([])
+  //   setImages([])
+  // }
 
   return (
     <SidebarProvider>
@@ -46,8 +42,6 @@ function App(): React.JSX.Element {
       <SidebarInset>
         <div className="flex items-center gap-2 p-4 w-fit">
           <SidebarTrigger />
-
-          <Button onClick={handleResetDb}>Reset DB</Button>
         </div>
 
         <div className="border-t">

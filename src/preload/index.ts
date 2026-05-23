@@ -18,6 +18,8 @@ export const api = {
 
   getPresets: () => ipcRenderer.invoke('editor:get_presets'),
 
+  exportImage: (dataUrl: string) => ipcRenderer.invoke('editor:export_image', dataUrl),
+
   getSolidBackgrounds: () => ipcRenderer.invoke('editor:get_solid_backgrounds'),
 
   getBorders: () => ipcRenderer.invoke('editor:get_borders'),

@@ -37,4 +37,15 @@ export function registerEditorIpc() {
       return { ok: false, error: toApiError(e) }
     }
   })
+
+  ipcMain.handle('editor:export_image', async (_, dataUrl: string) => {
+    try {
+      console.log('IPC: Handling image export')
+      await editorService.exportImage(dataUrl)
+      return { ok: true }
+    } catch (e) {
+      console.log('Error exporting image', e)
+      return { ok: false, error: toApiError(e) }
+    }
+  })
 }

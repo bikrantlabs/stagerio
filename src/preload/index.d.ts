@@ -20,6 +20,8 @@ declare global {
 
       getPresets: () => Promise<Result<Preset[]>>
 
+      exportImage: (dataUrl: string) => Promise<Result<void>>
+
       getSolidBackgrounds: () => Promise<Result<SolidBackground[]>>
 
       getBorders: () => Promise<Result<Border[]>>

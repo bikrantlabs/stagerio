@@ -1,4 +1,4 @@
-import { HouseIcon, PlusIcon } from '@phosphor-icons/react'
+import { HouseIcon } from '@phosphor-icons/react'
 import {
   Sidebar,
   SidebarContent,
@@ -42,7 +42,7 @@ export function EditorSidebar(): React.JSX.Element {
             </Link>
           </SidebarGroupLabel>
         </SidebarGroup>
-        <SidebarGroup>
+        {/* <SidebarGroup>
           <SidebarGroupLabel className="font-semibold text-foreground">
             <span>Presets</span>
           </SidebarGroupLabel>
@@ -58,7 +58,7 @@ export function EditorSidebar(): React.JSX.Element {
               presets.map((preset) => <div key={preset.id}>{'preset.name'}</div>)
             )}
           </SidebarGroupContent>
-        </SidebarGroup>
+        </SidebarGroup> */}
 
         {/* Backgrounds */}
         <SidebarGroup>

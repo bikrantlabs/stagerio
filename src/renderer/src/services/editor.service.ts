@@ -7,5 +7,8 @@ export const editorService = {
       window.api.getShadows()
     ])
     //return await windowapi.
+  },
+  exportImage(dataUrl: string) {
+    return window.api.exportImage(dataUrl)
   }
 }
